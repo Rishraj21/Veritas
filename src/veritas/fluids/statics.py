@@ -197,3 +197,77 @@ def translating_tank_retained(length, width, height, initial_depth, ax, g=9.8066
     L, b = p(length), p(width)
     _, retained = _tank_depths(initial_depth,height,f(abs(f(ax))*L/p(g)))
     return f(L*b*retained)
+
+
+@dataclass(frozen=True, slots=True)
+class SurfaceLoad:
+    fx: float
+    fz: float
+    moment: float
+
+
+def polyline_load(points, rho, width, g=9.80665):
+    """Extruded directed x,z polyline; fluid on right, z=0 free surface.
+
+    Returns signed force in x/z (N) and x*Fz-z*Fx moment (N m)
+    about the origin. Piecewise-linear geometry, zero net surface pressure.
+    """
+    gamma_b = f(p(rho)*p(g)*p(width))
+    it = iter(points)
+    try:
+        x0, z0 = next(it)
+    except StopIteration as exc:
+        raise ValueError('At least two points required') from exc
+    x0, z0 = f(x0), f(z0)
+    totals, corrections = [0.]*3, [0.]*3
+    count = 0
+    for x1, z1 in it:
+        x1, z1 = f(x1), f(z1)
+        count += 1
+        a, c, b, d = x0, z0, x1, z1
+        x0, z0 = x1, z1
+        if c >= 0 and d >= 0: continue
+        if c > 0:
+            a, c = f(a+(b-a)*(c/(c-d))), 0.
+        elif d > 0:
+            b, d = f(a+(b-a)*(c/(c-d))), 0.
+        dx, dz = f(b-a), f(d-c)
+        h0, h1 = -c, -d
+        h = f(h0+h1)
+        if not h: continue
+        t = (h0/h+2*(h1/h))/3
+        k = f(gamma_b*(h/2))
+        fx, fz = f(-dz*k), f(dx*k)
+        moment = f((a+t*dx)*fz-(c+t*dz)*fx)
+        for i, term in enumerate((fx,fz,moment)):
+            old = totals[i]; new = f(old+term)
+            corrections[i] = f(corrections[i]+((old-new)+term if abs(old)>=abs(term) else (term-new)+old))
+            totals[i] = new
+    if not count: raise ValueError('At least two points required')
+    return SurfaceLoad(*(f(t+c) for t,c in zip(totals,corrections)))
+
+
+def _prism(area, bottom, top, upper_depth, rho_upper, rho_lower):
+    A, lo, hi, H = p(area), f(bottom), f(top), p(upper_depth)
+    ru, rl = p(rho_upper), p(rho_lower)
+    if hi <= lo: raise ValueError('Top must exceed bottom')
+    if rl < ru: raise ValueError('Lower liquid must not be lighter than upper liquid')
+    def part(a,b,r):
+        return (f(r*A*f(b-a)), f(a/2+b/2)) if b>a else (0.,0.)
+    m1,z1 = part(max(lo,-H),min(hi,0.),ru)
+    m2,z2 = part(lo,min(hi,-H),rl)
+    return m1,z1,m2,z2
+
+
+def prism_buoyancy(area, bottom, top, upper_depth, rho_upper, rho_lower, g=9.80665):
+    """Vertical constant-area prism, free surface z=0, interface z=-upper_depth."""
+    m1,_,m2,_ = _prism(area,bottom,top,upper_depth,rho_upper,rho_lower)
+    return f(p(g)*f(m1+m2))
+
+
+def prism_buoyancy_center(area, bottom, top, upper_depth, rho_upper, rho_lower):
+    """Density-weighted displaced centroid elevation, not a unique point on force line."""
+    m1,z1,m2,z2 = _prism(area,bottom,top,upper_depth,rho_upper,rho_lower)
+    m = f(m1+m2)
+    if not m: raise ValueError('Zero displaced mass')
+    return f((m1/m)*z1+(m2/m)*z2)

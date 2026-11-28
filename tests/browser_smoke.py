@@ -32,6 +32,20 @@ try:
         page.select_option('#fluid-model','partial_gate_force')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='40000 N'
+        page.locator('#path-form button[type=submit]').click()
+        assert page.locator('#path-output').inner_text()=='Pressure change: 12000 Pa\nFinal pressure: 113325 Pa'
+        page.click('#path-add')
+        page.locator('#path-rows [data-dz]').last.fill('-0.5')
+        page.locator('#path-form button[type=submit]').click()
+        assert page.locator('#path-output').inner_text()=='Pressure change: 17000 Pa\nFinal pressure: 118325 Pa'
+        page.locator('#path-rows button').last.click()
+        page.locator('#path-form button[type=submit]').click()
+        assert page.locator('#path-output').inner_text()=='Pressure change: 12000 Pa\nFinal pressure: 113325 Pa'
+        page.locator('#profile-form button').click()
+        assert page.locator('#profile-output').inner_text()=='Fx: 40000 N\nFz: 40000 N\nMoment: 146666.6667 N·m'
+        page.select_option('#fluid-model','prism_buoyancy')
+        page.locator('#fluid-form button').click()
+        assert page.locator('#fluid-output').inner_text()=='56000 N'
         for method in ('multigrid','cg','wasm-cg'):
             page.select_option('#grid','63')
             page.select_option('#method',method)
