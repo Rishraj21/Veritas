@@ -1,0 +1,5 @@
+# Release readiness checkpoint — 2026-11-29
+
+Release target: 2026-12-02 00:00 IST. Baseline main 2e51bc83824bbe2eaa01d848e7ffed675facd114, all seven jobs in run 45980070384 confirmed successful. FM02 candidate: geometry and tank models, manometer calculator, cross-language fixtures, browser smoke assertions. See [FM02 ledger](../curriculum/fluid-statics.md) and [reading notes](../research/phase-1-reading-notes-02.md). Candidate hosted CI not yet verified; do not count as merged or complete. Next: verify candidate CI, fix failures, review scope limits and integrate safely, then FM03.
+
+Full 19-phase release at risk: Phase 0 foundation exists but deeper items remain; Phase 1 FM01/FM02 partial, FM03–FM15 planned except existing limited benchmark models. Phases 2–18 have not met their scoped release gates; initial benchmark examples do not establish phase coverage. No external engineering review, certification, deployment or package publication claimed. Keep coverage distinctions and measured evidence; no deadline-driven bypass.

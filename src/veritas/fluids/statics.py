@@ -100,3 +100,100 @@ def rotation_level_change(omega, r1, r2, g=9.80665):
     """Rigid-body rotation, vertical axis; free surface level difference."""
     w, a, b = f(omega), nn(r1), nn(r2)
     return f(w*w*(b-a)*(b+a)/(2*p(g)))
+
+
+def _gate(rho, width, length, top_depth, g):
+    rho, b, L, d, g = p(rho), p(width), p(length), f(top_depth), p(g)
+    wet = min(L, max(0., f(d+L)))
+    a = max(0., d)
+    F = f(rho*g*b*wet*(a+wet/2))
+    return F, L-wet, wet, a
+
+
+def partial_gate_force(rho, width, length, top_depth, g=9.80665):
+    """Vertical rectangle; top depth signed downward, zero net surface pressure."""
+    return _gate(rho, width, length, top_depth, g)[0]
+
+
+def partial_gate_center(rho, width, length, top_depth, g=9.80665):
+    """Center of pressure measured down from physical gate top (m)."""
+    F, dry, wet, a = _gate(rho, width, length, top_depth, g)
+    if not F: raise ValueError('Dry gate or zero resultant')
+    return f(dry+wet*((a/2+wet/3)/(a+wet/2)))
+
+
+def quarter_arc_horizontal(rho, width, radius, center_depth, g=9.80665):
+    """Inward horizontal component magnitude, lower-right circular quadrant."""
+    R = p(radius)
+    return f(p(rho)*p(g)*p(width)*R*(nn(center_depth)+R/2))
+
+
+def quarter_arc_vertical(rho, width, radius, center_depth, g=9.80665):
+    """Upward inward component magnitude, lower-right circular quadrant."""
+    R = p(radius)
+    return f(p(rho)*p(g)*p(width)*R*(nn(center_depth)+pi*R/4))
+
+
+def layered_buoyancy(rho1, volume1, rho2, volume2, g=9.80665):
+    """Upward force for two specified displaced volumes; gas neglected."""
+    return f(p(g)*(p(rho1)*nn(volume1)+p(rho2)*nn(volume2)))
+
+
+def layered_buoyancy_center(rho1, volume1, z1, rho2, volume2, z2):
+    """Density-weighted vertical centroid, common upward datum."""
+    m1, m2 = f(p(rho1)*nn(volume1)), f(p(rho2)*nn(volume2))
+    z1, z2 = f(z1), f(z2)
+    total = f(m1+m2)
+    if not total: raise ValueError('Zero displaced mass')
+    return f((m1/total)*z1+(m2/total)*z2)
+
+
+def manometer_three(surface_pressure, rho1, dz1, rho2, dz2, rho3, dz3, g=9.80665):
+    """Three connected segments; unused segments have zero elevation change."""
+    return pressure_path(((rho1,dz1),(rho2,dz2),(rho3,dz3)),surface_pressure,g).pressure
+
+
+def _tank_depths(mean, height, rise):
+    # Depth is max(0, rim-rise*(1-u)); u uniform in [0,1].
+    mean, H, q = nn(mean), p(height), nn(rise)
+    if mean > H: raise ValueError('Initial depth exceeds tank height')
+    if not mean: return 0., 0.
+    rim = min(H, f(mean+q/2) if mean>=q/2 else f(q**0.5*(2*mean)**0.5))
+    retained = rim-q/2 if rim>=q else (rim/q)*rim/2
+    return rim, min(mean,nn(retained))
+
+
+def _rotating_tank(radius, height, initial_depth, omega, g):
+    R, w = p(radius), f(omega)
+    q = f((w*R)**2/(2*p(g)))
+    rim, retained = _tank_depths(initial_depth,height,q)
+    return R, rim, retained, q
+
+
+def rotating_tank_rim(radius, height, initial_depth, omega, g=9.80665):
+    """Final rim depth (m), open cylinder, after any overflow."""
+    return _rotating_tank(radius,height,initial_depth,omega,g)[1]
+
+
+def rotating_tank_retained(radius, height, initial_depth, omega, g=9.80665):
+    """Retained liquid volume (m³), including dry center and spill."""
+    R, _, retained, _ = _rotating_tank(radius,height,initial_depth,omega,g)
+    return f(pi*R*R*retained)
+
+
+def rotating_tank_spill(radius, height, initial_depth, omega, g=9.80665):
+    R, _, retained, _ = _rotating_tank(radius,height,initial_depth,omega,g)
+    return f(pi*R*R*max(0.,initial_depth-retained))
+
+
+def rotating_tank_dry_radius(radius, height, initial_depth, omega, g=9.80665):
+    R, rim, _, q = _rotating_tank(radius,height,initial_depth,omega,g)
+    if not initial_depth: return R
+    return f(R*(max(0.,1-rim/q)**0.5)) if q else 0.
+
+
+def translating_tank_retained(length, width, height, initial_depth, ax, g=9.80665):
+    """Open rectangular tank with horizontal acceleration along length."""
+    L, b = p(length), p(width)
+    _, retained = _tank_depths(initial_depth,height,f(abs(f(ax))*L/p(g)))
+    return f(L*b*retained)

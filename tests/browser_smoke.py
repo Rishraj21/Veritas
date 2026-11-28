@@ -26,6 +26,12 @@ try:
         page.select_option('#fluid-model','floating_fraction')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='0.8 1'
+        page.select_option('#fluid-model','manometer_three')
+        page.locator('#fluid-form button').click()
+        assert page.locator('#fluid-output').inner_text()=='113325 Pa'
+        page.select_option('#fluid-model','partial_gate_force')
+        page.locator('#fluid-form button').click()
+        assert page.locator('#fluid-output').inner_text()=='40000 N'
         for method in ('multigrid','cg','wasm-cg'):
             page.select_option('#grid','63')
             page.select_option('#method',method)
