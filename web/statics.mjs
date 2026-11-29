@@ -37,3 +37,42 @@ staticsModels.push(
  ['rotating_tank_dry_radius','Rotating open cylinder dry floor radius','m','Rdry = R sqrt(max(0,1 − rim/rise))',tankFields,(...args)=>{const [R,rim,,q]=tank(...args);return !args[2]?R:q?f(R*Math.sqrt(Math.max(0,1-rim/q))):0;}],
  ['translating_tank_retained','Horizontally accelerating open rectangular tank retained volume','m³','V = Lb mean wet depth; rise = |aₓ|L/g',[['Length along acceleration','m',2],['Width','m',3],['Tank height','m',1.6],['Initial liquid depth','m',1.5],['Horizontal acceleration','m/s²',1],['Gravity','m/s²',1]],(L,b,H,mean,ax,g)=>{L=p(L);b=p(b);const [,h]=tankDepths(mean,H,f(Math.abs(f(ax))*L/p(g)));return f(L*b*h);}]
 );
+
+
+// Exact integration on a directed piecewise-linear profile; z=0 free surface.
+export function polyline_load(points,rho,width,g=9.80665){
+ const gammaB=f(p(rho)*p(g)*p(width)), totals=[0,0,0], corrections=[0,0,0];
+ let previous=null,count=0;
+ for(const pt of points){
+  if(!pt||pt.length!==2)throw Error('Expected x,z point pair');
+  const x=f(pt[0]),z=f(pt[1]);
+  if(previous===null){previous=[x,z];continue;}
+  count++;
+  let [a,c]=previous,b=x,d=z;previous=[x,z];
+  if(c>=0&&d>=0)continue;
+  if(c>0){a=f(a+(b-a)*(c/(c-d)));c=0;}
+  else if(d>0){b=f(a+(b-a)*(c/(c-d)));d=0;}
+  const dx=f(b-a),dz=f(d-c),h0=-c,h1=-d,h=f(h0+h1);
+  if(!h)continue;
+  const t=(h0/h+2*(h1/h))/3,k=f(gammaB*(h/2)),fx=f(-dz*k),fz=f(dx*k);
+  const terms=[fx,fz,f((a+t*dx)*fz-(c+t*dz)*fx)];
+  for(let i=0;i<3;i++){const old=totals[i],v=terms[i],next=f(old+v);corrections[i]=f(corrections[i]+(Math.abs(old)>=Math.abs(v)?(old-next)+v:(v-next)+old));totals[i]=next;}
+ }
+ if(!count)throw Error('At least two points required');
+ const [fx,fz,moment]=totals.map((v,i)=>f(v+corrections[i]));
+ return {fx,fz,moment};
+}
+function prism(A,lo,hi,H,ru,rl){
+ A=p(A);lo=f(lo);hi=f(hi);H=p(H);ru=p(ru);rl=p(rl);
+ if(hi<=lo)throw Error('Top must exceed bottom');
+ if(rl<ru)throw Error('Lower liquid must not be lighter than upper liquid');
+ const part=(a,b,r)=>b>a?[f(r*A*f(b-a)),f(a/2+b/2)]:[0,0];
+ return [...part(Math.max(lo,-H),Math.min(hi,0),ru),...part(lo,Math.min(hi,-H),rl)];
+}
+export function prism_buoyancy(A,lo,hi,H,ru,rl,g=9.80665){const [m1,,m2]=prism(A,lo,hi,H,ru,rl);return f(p(g)*f(m1+m2));}
+export function prism_buoyancy_center(...args){const [m1,z1,m2,z2]=prism(...args),m=f(m1+m2);if(!m)throw Error('Zero displaced mass');return f(m1/m*z1+m2/m*z2);}
+const prismFields=[['Prism cross-sectional area','m²',2],['Bottom elevation','m',-3],['Top elevation','m',1],['Upper layer thickness','m',1],['Upper density','kg/m³',800],['Lower density','kg/m³',1000]];
+staticsModels.push(
+ ['prism_buoyancy','Two-layer vertical prism buoyancy','N','Automatic clipping at z=0 and z=−H',[...prismFields,['Gravity','m/s²',10]],prism_buoyancy],
+ ['prism_buoyancy_center','Two-layer prism displaced centroid elevation','m','z = Σρᵢ Vᵢ zᵢ / Σρᵢ Vᵢ',prismFields,prism_buoyancy_center]
+);
