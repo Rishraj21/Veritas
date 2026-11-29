@@ -17,8 +17,8 @@ Use the following publisher/course outlines to define breadth, then read accessi
 | ID | Family | Planned calculator/model coverage | Status |
 |---|---|---|---|
 | FM01 | Properties and dimensions | Density, specific weight/gravity/volume, Newtonian shear, dynamic/kinematic viscosity, bulk modulus, compressibility, surface tension, Laplace pressure, capillary rise, dimensionless groups | Partial: scalar property models implemented; local and hosted CI passed at ed4bfc8 |
-| FM02 | Hydrostatics | Hydrostatic pressure, gauge/absolute pressure, layered fluids, manometers, plane forces and centers of pressure, curved surface components, buoyancy, flotation, metacentric height, rigid-body acceleration/rotation | Partial: pressure, head, buoyancy, pressure paths, compressible hydrostatics, planar force/moment, flotation and rigid acceleration/rotation implemented; geometry/tank/manometer merged; CI 46184655153 passed; general profile and prism clipping and editable manometer candidate pending verification |
-| FM03 | Kinematics | Velocity and acceleration fields, material derivatives, divergence, vorticity, circulation, strain-rate tensor, streamfunction, streamline integration | Planned |
+| FM02 | Hydrostatics | Hydrostatic pressure, gauge/absolute pressure, layered fluids, manometers, plane forces and centers of pressure, curved surface components, buoyancy, flotation, metacentric height, rigid-body acceleration/rotation | Partial: pressure, head, buoyancy, pressure paths, compressible hydrostatics, planar force/moment, flotation and rigid acceleration/rotation implemented; geometry/tank/manometer and general profile/prism clipping/editable manometer merged; PR #2 all seven jobs passed (46184901151), post-merge CI unconfirmed; arbitrary 3D clipping outside implemented scope |
+| FM03 | Kinematics | Velocity and acceleration fields, material derivatives, divergence, vorticity, circulation, strain-rate tensor, streamfunction, streamline integration | Candidate: Cartesian local diagnostics, affine field, quadratic streamfunction, polygon circulation, fixed RK4 tracing; shared fixtures and browser tests; hosted CI pending |
 | FM04 | Integral balances | Mass flow, continuity, momentum forces on nozzles/bends/jets, reaction, torque, mechanical energy, shaft power, control-volume sign conventions | Planned |
 | FM05 | Inviscid flow | Euler and Bernoulli relations with assumptions, stagnation pressure, hydraulic/energy grade lines, ideal flow elements and superposition | Planned |
 | FM06 | Dimensional analysis | Reynolds, Froude, Mach, Weber, Euler, Strouhal, cavitation number, Buckingham Pi via rank/nullspace, model scaling | Planned |
@@ -45,3 +45,5 @@ Use independent formulas and original explanations. Do not reproduce proprietary
 See [FM01 and initial FM02 equation ledger](fluid-properties.md) for reference sources, formulas, assumptions and tests.
 
 See [hydrostatics equation ledger](fluid-statics.md) for the extended FM02 models and remaining limitations.
+
+See [FM03 equation ledger](fluid-kinematics.md).

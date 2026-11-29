@@ -12,3 +12,6 @@ test('tank closure',()=>{for(const mean of [0,.01,.5,1,2])for(const w of [0,1,3,
 const geometryCases=JSON.parse(readFileSync(new URL('./statics_geometry_cases.json',import.meta.url),'utf8'));
 for(const {points,expected} of geometryCases)test('polyline reference',()=>{function* stream(){yield* points;}const r=polyline_load(stream(),1000,2,10);[r.fx,r.fz,r.moment].forEach((v,i)=>assert(Math.abs(v-expected[i])<=1e-8+Math.abs(expected[i])*1e-10));});
 test('invalid geometry',()=>{assert.throws(()=>polyline_load([],1000,2));assert.throws(()=>polyline_load([[1,2]],1000,2));assert.throws(()=>polyline_load([[0,0],[1,NaN]],1000,2));assert.throws(()=>polyline_load([[0,0,1],[1,2]],1000,2));assert.throws(()=>models.get('prism_buoyancy_center')(2,1,3,1,800,1000));assert.throws(()=>models.get('prism_buoyancy')(2,-3,1,1,1000,800,10));});
+
+// Keep the existing CI command compatible while including FM03 cases.
+import './kinematics.test.mjs';

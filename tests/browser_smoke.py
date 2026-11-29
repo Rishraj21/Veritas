@@ -46,6 +46,18 @@ try:
         page.select_option('#fluid-model','prism_buoyancy')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='56000 N'
+        page.locator('#kin-form button').click()
+        kin=json.loads(page.locator('#kin-output').inner_text())
+        assert kin['velocity']==[0,1,0] and kin['vorticity']==[0,0,2]
+        assert kin['acceleration']==[-1,0,0] and kin['samples']==41
+        from math import cos,sin,dist
+        assert dist(kin['finalPosition'],[cos(1),sin(1),0])<4e-9
+        page.fill('#kin-J','0,0,0,0,0,0,0,0,0')
+        page.fill('#kin-local','1,0,0')
+        page.select_option('#kin-mode','pathline')
+        page.locator('#kin-form button').click()
+        kin=json.loads(page.locator('#kin-output').inner_text())
+        assert abs(kin['finalPosition'][0]-1.5)<1e-12
         for method in ('multigrid','cg','wasm-cg'):
             page.select_option('#grid','63')
             page.select_option('#method',method)

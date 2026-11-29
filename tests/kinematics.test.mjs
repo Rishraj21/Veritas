@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as k from '../web/kinematics.mjs';
+const c=JSON.parse(readFileSync(new URL('./kinematics_cases.json',import.meta.url),'utf8'));
+const close=(a,b,t=1e-12)=>{if(Array.isArray(b)){assert.equal(a.length,b.length);b.forEach((v,i)=>close(a[i],v,t));}else assert(Math.abs(a-b)<=t);};
+for(const d of c.diagnostics)test('gradient diagnostics',()=>{const r=k.diagnostics(d.u,d.J,d.local);for(const key in d.expected)close(r[key],d.expected[key]);});
+for(const d of c.traces)test('trace reference',()=>{const f=k.affine_field(d.offset,d.J,d.local),r=k.trace(f,d.seed,d.time,d.step,d.steps,d.frozen);assert(r instanceof Float64Array);assert.equal(r.length,3*(d.steps+1));assert(Math.hypot(...Array.from(r.slice(-3),(v,i)=>v-d.expected[i]))<=d.tol);});
+test('circulation and psi',()=>{const {points,velocities,expected}=c.circulation;assert.equal(k.circulation(points,velocities),expected);assert.equal(k.circulation([...points].reverse(),[...velocities].reverse()),-expected);assert.equal(k.material_derivative([2,-1,3],[1,2,3],4),13);const r=k.streamfunction_2d(2,3,[0,0,0,-.5,0,-.5]);assert.equal(r.psi,-6.5);close(r.velocity,[-3,2,0]);close(k.diagnostics(r.velocity,r.gradient).vorticity,[0,0,2]);});
+test('order and invalid',()=>{const f=k.affine_field(c.traces[0].offset,c.traces[0].J);const e=[10,20,40].map(n=>{const r=k.trace(f,[1,0,0],0,1/n,n).slice(-3);return Math.hypot(r[0]-Math.cos(1),r[1]-Math.sin(1),r[2]);});assert(e[0]/e[1]>15&&e[0]/e[1]<17&&e[1]/e[2]>15&&e[1]/e[2]<17);for(const fn of [()=>k.diagnostics([1,2],Array(9).fill(0)),()=>k.trace(f,[0,0,0],0,0,5),()=>k.trace(f,[0,0,0],0,1,100001),()=>k.circulation([],[])])assert.throws(fn);});
