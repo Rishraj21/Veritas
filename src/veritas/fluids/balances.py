@@ -37,3 +37,20 @@ def required_shaft_power(rho,Q,head1,head2,loss,g=9.80665):
     Q,loss=finite(Q),finite(loss)
     if Q<0 or loss<0: raise ValueError('Nonnegative flow and loss required')
     return finite(positive(rho,'density')*positive(g,'gravity')*Q*(finite(head2)-finite(head1)+loss))
+
+
+def control_volume_reaction(ports, mass_storage=0, momentum_storage=(0,0,0),
+                            angular_storage=(0,0,0), known_force=(0,0,0),
+                            known_moment=(0,0,0)):
+    """Fixed CV. Storage rates supplied by caller; known forces exclude port pressure and walls.
+    Returns mass residual and unknown wall-on-fluid loads plus fluid-on-wall reaction.
+    Moments all about the same fixed origin. No geometry or closure enforcement.
+    """
+    v=port_balance(ports)
+    ms=finite(mass_storage)
+    S,T,F,M=(_vec(a,3) for a in (momentum_storage,angular_storage,known_force,known_moment))
+    wall=[finite(fsum((S[i],v['momentum_flux'][i],-v['pressure_force'][i],-F[i]))) for i in range(3)]
+    torque=[finite(fsum((T[i],v['angular_flux'][i],-v['pressure_moment'][i],-M[i]))) for i in range(3)]
+    return dict(**v,mass_residual=finite(fsum((ms,v['mass_flux']))),
+                wall_force=wall,wall_moment=torque,
+                fluid_on_wall_force=[-x for x in wall],fluid_on_wall_moment=[-x for x in torque])
