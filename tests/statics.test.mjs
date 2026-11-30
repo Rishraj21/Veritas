@@ -15,3 +15,5 @@ test('invalid geometry',()=>{assert.throws(()=>polyline_load([],1000,2));assert.
 
 // Keep the existing CI command compatible while including FM03 cases.
 import './kinematics.test.mjs';
+
+import './balances.test.mjs';
