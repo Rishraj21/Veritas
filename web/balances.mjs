@@ -20,3 +20,10 @@ export function mechanical_head(pressure,rho,speed,z,g=9.80665,alpha=1){
 export function required_shaft_power(rho,Q,h1,h2,loss,g=9.80665){
  if(f(Q)<0||f(loss)<0)throw Error('Nonnegative flow and loss required');return f(p(rho)*p(g)*Q*(f(h2)-f(h1)+loss));
 }
+
+export function control_volume_reaction(ports,mass_storage=0,momentum_storage=[0,0,0],angular_storage=[0,0,0],known_force=[0,0,0],known_moment=[0,0,0]){
+ const v=port_balance(ports),S=vec(momentum_storage),T=vec(angular_storage),F=vec(known_force),M=vec(known_moment);
+ const wall_force=S.map((x,i)=>f(x+v.momentum_flux[i]-v.pressure_force[i]-F[i]));
+ const wall_moment=T.map((x,i)=>f(x+v.angular_flux[i]-v.pressure_moment[i]-M[i]));
+ return {...v,mass_residual:f(f(mass_storage)+v.mass_flux),wall_force,wall_moment,fluid_on_wall_force:wall_force.map(x=>x===0?0:-x),fluid_on_wall_moment:wall_moment.map(x=>x===0?0:-x)};
+}

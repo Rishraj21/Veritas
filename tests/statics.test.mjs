@@ -17,3 +17,5 @@ test('invalid geometry',()=>{assert.throws(()=>polyline_load([],1000,2));assert.
 import './kinematics.test.mjs';
 
 import './balances.test.mjs';
+
+import './inviscid.test.mjs';
