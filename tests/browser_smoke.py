@@ -17,6 +17,16 @@ try:
         page.select_option('#fluid-model','density')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='1000 kg/m³'
+        page.select_option('#fluid-model', 'reynolds')
+        page.locator('#fluid-form button').click()
+        assert page.locator('#fluid-output').inner_text() == '200000 1'
+        page.locator('#pi-form button').click()
+        groups = page.locator('#pi-output').inner_text().splitlines()
+        assert groups == ['Rank 3. Independent groups: 2.', 'Π1 = ρ^(-1) × U^(-1) × L^(-1) × μ',
+                          'Π2 = ρ^(-1) × U^(-2) × L^(-2) × F']
+        page.locator('#pi-form [name=variables]').fill('a,b')
+        page.locator('#pi-form button').click()
+        assert 'one variable name per matrix column' in page.locator('#pi-output').inner_text()
         page.select_option('#fluid-model','hydrostatic_pressure')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='19613.3 Pa'
@@ -89,6 +99,22 @@ try:
         page.select_option('#method','cg')
         page.click('#run');page.click('#cancel')
         assert page.locator('#output').inner_text()=='Cancelled.'
+        page.get_by_role('link', name='Flow calculations', exact=False).click()
+        page.wait_for_selector('#model option', state='attached')
+        ids = page.locator('#model option').evaluate_all('(options) => options.map(o => o.value)')
+        for model_id in ids:
+            page.select_option('#model', model_id)
+            page.locator('#compute button').click()
+            assert page.locator('#result dd').count() > 0, model_id
+        page.select_option('#model', 'area_mach_supersonic')
+        page.locator('#compute button').click()
+        assert abs(float(page.locator('#result dd').first.inner_text()) - 2) < 1e-9
+        page.select_option('#model', 'darcy_factor')
+        page.locator('#fields input').first.fill('3000')
+        page.locator('#compute button').click()
+        assert '4000' in page.locator('#result').inner_text()
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.wait_for_selector('#fluid-model option', state='attached')
         browser.close()
 finally:
     server.shutdown()

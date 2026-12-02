@@ -20,3 +20,9 @@ FM03 merged at d2871eb47a0cfddb0fc734b51874db185fc2478c; verified seven successf
 ## FM04 completion candidate and FM05 — 2026-11-30
 
 Main bf06813a76651efb0de9e758b6e2efce3d7bef1b confirmed; PR #4 candidate run 46338027897 had all seven successful jobs. Merge-SHA workflow list empty. Added FM04 reaction/storage residual API and browser form including head/power; FM05 ideal pressure, stagnation, grade, Torricelli, Euler gradient, potential elements/superposition and cylinder point evaluation, with shared independent references and browser smoke additions. [Reading and measured prototype evidence](../research/phase-1-reading-notes-06.md). Candidate hosted CI pending. Separate open PR #5 changes FM03 documentation; this candidate does not modify that file or merge it. Next: verify this candidate, address CI failures first, integrate with expected HEAD, then FM06 dimensional analysis and FM07 laminar internal-flow refactor. Full 19-phase release remains seriously at risk; preserve coverage limits and avoid claiming completion. No deployment or external review.
+
+## Applied flow candidate — 2026-12-03
+
+This branch builds on the FM04/FM05 candidate from PR #6 (24e76fe, all seven PR jobs passed) and includes FM06 dimensional analysis. The [applied flow model guide](../curriculum/applied-flow.md) covers the implemented FM07–FM15 subset, model assumptions and independent checks. Legacy pipe and plate benchmarks now share the domain functions. All-new calculations run locally. The [fluid coverage ledger](../curriculum/fluid-mechanics.md) identifies outstanding work for each family.
+
+The 19-subject roadmap remains open. The Phase 0/1 candidate is suitable for review as educational software. Phases 2–18 have individual baseline examples in a few subjects and have not met their subject release gates. Publishing a proposed change does not issue a package release or establish experimental validation.

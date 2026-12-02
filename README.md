@@ -16,7 +16,9 @@ Open http://localhost:8000 in a modern browser. The Poisson benchmark runs geome
 
 ### Fluid mechanics
 
-The browser now exposes 13 introductory SI calculators for fluid properties and basic statics. The Python equivalents are in `veritas.fluids`. See the [equation ledger](docs/curriculum/fluid-properties.md) for assumptions and remaining scope.
+The browser includes fluid property, hydrostatic and kinematics calculators. The similarity tools calculate seven dimensionless groups, scale model speeds at equal Reynolds or Froude number, and construct Buckingham Pi groups from a dimension matrix. The Python interfaces and worked examples are in the [fluid mechanics coverage plan](docs/curriculum/fluid-mechanics.md) and the [dimensional analysis guide](docs/curriculum/fluid-similarity.md).
+
+Open **Flow calculations** on the laboratory home page for the 31 applied-flow models. The [model guide](docs/curriculum/applied-flow.md) gives conventions, operating limits, Python examples and verification results. Run `python examples/couette_refinement.py` after installing the package to check an unsteady viscous-flow solution on four grids.
 
 ## Quick start
 

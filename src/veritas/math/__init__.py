@@ -33,3 +33,6 @@ __all__ += ["HybridResult", "solve_sparse", "poisson_operator"]
 
 from .spectral import EigenResult, partial_eigenpairs
 __all__ += ["EigenResult", "partial_eigenpairs"]
+
+from .uncertainty import correlated_uncertainty, independent_uncertainty
+__all__ += ["correlated_uncertainty", "independent_uncertainty"]

@@ -21,16 +21,16 @@ Use the following publisher/course outlines to define breadth, then read accessi
 | FM03 | Kinematics | Velocity and acceleration fields, material derivatives, divergence, vorticity, circulation, strain-rate tensor, streamfunction, streamline integration | Candidate: Cartesian local diagnostics, affine field, quadratic streamfunction, polygon circulation, fixed RK4 tracing; shared fixtures and browser tests; PR #3 merged, seven candidate CI jobs passed |
 | FM04 | Integral balances | Mass flow, continuity, momentum forces on nozzles/bends/jets, reaction, torque, mechanical energy, shaft power, control-volume sign conventions | Core uniform-port fluxes, pressure forces/moments, mechanical head and shaft power merged; PR #4 CI 46338027897 seven jobs passed. Reaction/storage helpers and UI candidate pending |
 | FM05 | Inviscid flow | Euler and Bernoulli relations with assumptions, stagnation pressure, hydraulic/energy grade lines, ideal flow elements and superposition | Candidate implemented in Python/JS; cylinder and Bernoulli UI, shared fixtures; CI pending |
-| FM06 | Dimensional analysis | Reynolds, Froude, Mach, Weber, Euler, Strouhal, cavitation number, Buckingham Pi via rank/nullspace, model scaling | Planned |
-| FM07 | Laminar internal flow | Pipe/plane Poiseuille and Couette profiles, mean/max velocities, flow and pressure drop, wall shear, hydraulic diameter, entrance length estimates | Existing three benchmarks; calculator refactor planned |
-| FM08 | Pipe systems | Darcy-Weisbach, Darcy/Fanning distinction, minor loss, friction factors, Colebrook root solver, roughness and range checks, series/parallel networks, pump-system intersections | Planned |
-| FM09 | Flow measurement | Pitot, Venturi, orifice, nozzle, discharge coefficients, uncertainty, weirs and flumes | Planned |
-| FM10 | External flows | Boundary-layer thicknesses, momentum/displacement thickness, laminar/turbulent skin friction within ranges, drag, lift, Stokes flow and terminal velocity | Planned |
-| FM11 | Hydraulic machines | Pump and turbine power, efficiencies, head, affinity laws, Euler turbomachinery equation, specific speed conventions, NPSH, cavitation limits | Planned |
-| FM12 | Open-channel hydraulics | Hydraulic radius, Manning/Chezy, specific energy, critical/normal depth, Froude, hydraulic jump, gradually varied flow | Planned |
-| FM13 | Introductory gas dynamics | Ideal-gas properties, sound speed, Mach, stagnation state, isentropic area/Mach, choking, normal shocks; pull forward needed thermodynamics | Planned |
-| FM14 | Differential flow and numerical bridge | Conservation PDEs, stress tensor, canonical exact solutions, simple discretizations, verification examples; general Navier-Stokes is not a scalar calculator | Planned |
-| FM15 | Measurements and uncertainty | Propagation of measurement uncertainty, sensitivity, residuals, error norms, applicability and verification | Planned |
+| FM06 | Dimensional analysis | Reynolds, Froude, Mach, Weber, Euler, Strouhal, cavitation number, Buckingham Pi via rank/nullspace, model scaling | [Python and browser calculators, exact Pi basis, equal-Re and equal-Fr speed ratios](fluid-similarity.md) |
+| FM07 | Laminar internal flow | Pipe/plane Poiseuille and Couette profiles, mean/max velocities, flow and pressure drop, wall shear, hydraulic diameter, entrance length estimates | Implemented circular-pipe and plane profiles, flow/pressure inversion, wall shear and hydraulic diameter. Entrance-length correlations remain open. |
+| FM08 | Pipe systems | Darcy-Weisbach, Darcy/Fanning distinction, minor loss, friction factors, Colebrook root solver, roughness and range checks, series/parallel networks, pump-system intersections | Implemented Darcy/Colebrook, major/minor losses and fixed-resistance series/parallel groups. General flow-dependent network solver remains open. |
+| FM09 | Flow measurement | Pitot, Venturi, orifice, nozzle, discharge coefficients, uncertainty, weirs and flumes | Implemented ideal Pitot, calibrated differential-pressure and sharp-crested rectangular-weir models. Flumes, submerged weirs and device-specific calibration remain open. |
+| FM10 | External flows | Boundary-layer thicknesses, momentum/displacement thickness, laminar/turbulent skin friction within ranges, drag, lift, Stokes flow and terminal velocity | Implemented coefficient forces, Stokes sphere terminal velocity and laminar flat-plate friction/thicknesses. Turbulent plate correlations and arbitrary profiles remain open. |
+| FM11 | Hydraulic machines | Pump and turbine power, efficiencies, head, affinity laws, Euler turbomachinery equation, specific speed conventions, NPSH, cavitation limits | Implemented pump/turbine power, Euler work, affinity, NPSHA and quadratic or sampled pump/system curves. Specific speed and manufacturer data remain open. |
+| FM12 | Open-channel hydraulics | Hydraulic radius, Manning/Chezy, specific energy, critical/normal depth, Froude, hydraulic jump, gradually varied flow | Implemented rectangular Manning discharge/normal depth, specific energy, critical depth, jumps and local GVF gradient. Full GVF profiles and general sections remain open. |
+| FM13 | Introductory gas dynamics | Ideal-gas properties, sound speed, Mach, stagnation state, isentropic area/Mach, choking, normal shocks; pull forward needed thermodynamics | Implemented static-to-total ratios, both area/Mach branches, choking flux and normal shock recovery. Constant caloric properties only. |
+| FM14 | Differential flow and numerical bridge | Conservation PDEs, stress tensor, canonical exact solutions, simple discretizations, verification examples; general Navier-Stokes is not a scalar calculator | Implemented 3D local continuity, Newtonian stress, momentum residuals and transient plane Couette diffusion with refinement. Full pressure–velocity coupling remains open. |
+| FM15 | Measurements and uncertainty | Propagation of measurement uncertainty, sensitivity, residuals, error norms, applicability and verification | Implemented independent and correlated first-order standard uncertainty, with a two-input browser form. Nonlinear propagation and external validation remain open. |
 
 ## First implementation batch
 
@@ -49,3 +49,5 @@ See [hydrostatics equation ledger](fluid-statics.md) for the extended FM02 model
 See [FM03 equation ledger](fluid-kinematics.md).
 
 See [FM04/FM05 equation ledger](fluid-balances-inviscid.md).
+
+See the [applied flow model guide and verification results](applied-flow.md) for FM07–FM15.
