@@ -115,6 +115,21 @@ try:
         assert '4000' in page.locator('#result').inner_text()
         page.get_by_role('link', name='Numerical laboratory', exact=False).click()
         page.wait_for_selector('#fluid-model option', state='attached')
+        page.get_by_role('link', name='Planar truss analysis').click()
+        assert page.locator('#results tbody tr').count() == 6
+        assert page.locator('#results tbody tr').first.locator('td').nth(1).inner_text() == '400'
+        truss_data = json.loads(page.locator('#model').input_value())
+        truss_data['joints'][2] = [2,0]
+        page.locator('#model').fill(json.dumps(truss_data))
+        page.locator('#form button').click()
+        assert page.locator('#message').inner_text() and page.locator('#results tbody tr').count() == 0
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='Simply supported beam').click()
+        assert '500 N (left), 500 N (right)' in page.locator('#output').inner_text()
+        page.select_option('#chart', 'deflection')
+        page.fill('#station', '5')
+        page.locator('#form button').click()
+        assert 'outside the beam' in page.locator('#output').inner_text()
         browser.close()
 finally:
     server.shutdown()

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simply supported beam | Veritas</title><style>
+:root{font:17px/1.5 system-ui,sans-serif;background:#f6f9f8;color:#183c3b}body{max-width:52rem;margin:2rem auto;padding:0 1rem}
+main{padding:clamp(1rem,4vw,2rem);background:white;border:1px solid #c7d8d6;border-radius:.6rem}label{display:block;margin:.45rem 0}input,button,select{font:inherit;padding:.3rem;max-width:100%;box-sizing:border-box}input{width:12rem}textarea{width:100%;box-sizing:border-box;font:1rem monospace}
+a{color:#075b59}button{background:#075b59;color:white;border:0;border-radius:.3rem;padding:.55rem 1rem}canvas{width:100%;background:#f1f6f6}output{display:block;white-space:pre-wrap}
+</style></head><body><a href="./index.html">← Numerical laboratory</a><h1>Simply supported beam</h1><main>
+<p>Prismatic, linearly elastic Euler–Bernoulli beam. Enter downward loads as positive. Sagging moment and upward deflection are positive.</p>
+<form id="form">
+<label>Span (m) <input id="length" type="number" value="4" required step="any"></label>
+<label>Young’s modulus (Pa) <input id="modulus" type="number" value="200000000000" required step="any"></label>
+<label>Second moment of area (m⁴) <input id="inertia" type="number" value="0.00001" required step="any"></label>
+<label>Point loads [position in m, force in N]<textarea id="points" rows="2">[[2,1000]]</textarea></label>
+<label>Uniform loads [start in m, end in m, intensity in N/m]<textarea id="segments" rows="2">[]</textarea></label>
+<label>Evaluate at position (m) <input id="station" type="number" step="any" value="2" required></label><button>Calculate</button></form>
+<output id="output" aria-live="polite"></output>
+<label>Plot <select id="chart"><option value="moment">Bending moment (N·m)</option><option value="deflection">Deflection (m)</option><option value="slope">Slope (rad)</option></select></label>
+<canvas id="diagram" width="800" height="270" aria-label="Response over the beam span"></canvas>
+</main><script type="module" src="./beam-ui.mjs"></script></body></html>

@@ -26,3 +26,7 @@ Main bf06813a76651efb0de9e758b6e2efce3d7bef1b confirmed; PR #4 candidate run 463
 This branch builds on the FM04/FM05 candidate from PR #6 (24e76fe, all seven PR jobs passed) and includes FM06 dimensional analysis. The [applied flow model guide](../curriculum/applied-flow.md) covers the implemented FM07–FM15 subset, model assumptions and independent checks. Legacy pipe and plate benchmarks now share the domain functions. All-new calculations run locally. The [fluid coverage ledger](../curriculum/fluid-mechanics.md) identifies outstanding work for each family.
 
 The 19-subject roadmap remains open. The Phase 0/1 candidate is suitable for review as educational software. Phases 2–18 have individual baseline examples in a few subjects and have not met their subject release gates. Publishing a proposed change does not issue a package release or establish experimental validation.
+
+## Planar mechanics candidate
+
+The fluid candidate passed all seven PR checks on commit a00900c. The follow-up adds planar truss analysis, composite area properties, contact, particle motion and linear-elastic beam and stress calculations. Mechanics phases 2 and 3 have partial implementations. The [model guide](../curriculum/planar-mechanics.md) lists limits and outstanding topics. Phases 4–18 still require subject-level implementation and verification.

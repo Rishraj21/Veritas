@@ -20,6 +20,10 @@ The browser includes fluid property, hydrostatic and kinematics calculators. The
 
 Open **Flow calculations** on the laboratory home page for the 31 applied-flow models. The [model guide](docs/curriculum/applied-flow.md) gives conventions, operating limits, Python examples and verification results. Run `python examples/couette_refinement.py` after installing the package to check an unsteady viscous-flow solution on four grids.
 
+### Planar mechanics and strength of materials
+
+Open **Planar truss analysis** for member forces, reactions and joint residuals, or **Simply supported beam** for support reactions, shear, moment, slope and deflection. Both accept user-defined loads and geometry. The [mechanics guide](docs/curriculum/planar-mechanics.md) includes Python examples, stress conventions and verification cases.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
