@@ -34,3 +34,7 @@ The fluid candidate passed all seven PR checks on commit a00900c. The follow-up 
 ## Thermal candidate
 
 The mechanics commit passed its PR checks at b60d191. The follow-up adds initial phase 4 and 5 implementations for ideal gases, an air-standard power cycle and sensible heat exchangers. See the [thermal model guide](../curriculum/thermal.md) for equations and limits. Phases 0–5 still have documented gaps. Phases 6–18 remain on the roadmap, alongside existing individual numerical demonstrations.
+
+## Introductory CFD and FEA candidate
+
+The thermal commit passed its PR checks at a7a07f8. Phase 6 now includes conservative steady one-dimensional scalar transport. Phase 7 includes a two-node axial bar finite element with heterogeneous properties and multiple prescribed displacements. Python and browser checks exercise reference solutions, conservation, constraints and grid refinement. The [field solver guide](../curriculum/intro-field-solvers.md) records the tested scope. Phases 0–7 have partial implementations. Phases 8–18 retain their existing roadmap status.

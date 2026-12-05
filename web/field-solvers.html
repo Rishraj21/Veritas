@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-dimensional field solvers | Veritas</title><style>
+:root{font:17px/1.5 system-ui,sans-serif;background:#f5f9f8;color:#183c3b}body{max-width:52rem;margin:2rem auto;padding:0 1rem}
+main{background:white;padding:clamp(1rem,4vw,2rem);border:1px solid #c7d8d6;border-radius:.6rem}label{display:block;margin:.45rem 0}
+input,select,button{font:inherit;padding:.3rem;max-width:100%}input{width:10rem}a{color:#075b59}button{color:white;background:#075b59;border:0;border-radius:.3rem;padding:.5rem 1rem}
+canvas{width:100%;background:#f0f6f5}output{display:block;margin:.7rem 0;white-space:pre-wrap}
+</style></head><body><a href="./index.html">← Numerical laboratory</a><h1>One-dimensional field solvers</h1>
+<main><form id="compute"><label>Problem <select id="problem"><option value="flow">Scalar convection–diffusion</option><option value="bar">Axial elastic bar</option></select></label>
+<p id="scope"></p><label>Domain length (m) <input id="length" type="number" required value="1" step="any"></label>
+<label>Cells or elements <input id="n" type="number" required min="2" max="4096" value="32"></label>
+<fieldset id="flow"><legend>Scalar transport</legend><label>Velocity (m/s) <input id="velocity" type="number" step="any" required value="1"></label>
+<label>Diffusivity (m²/s) <input id="diffusivity" type="number" step="any" required value="0.1"></label>
+<label>Face scheme <select id="scheme"><option>upwind</option><option>central</option></select></label></fieldset>
+<fieldset id="bar" hidden disabled><legend>Axial bar</legend><label>Young’s modulus (Pa) <input id="modulus" type="number" step="any" required value="200000000000"></label>
+<label>Area (m²) <input id="area" type="number" step="any" required value="0.0001"></label><label>Line load (N/m) <input id="q" type="number" step="any" required value="1000"></label>
+<label>Tip force (N) <input id="tip" type="number" step="any" required value="1000"></label></fieldset><button>Solve and compare</button></form>
+<output id="result" aria-live="polite"></output><canvas width="800" height="290" id="plot" aria-label="Numerical and reference field against position"></canvas>
+<p>Solid teal is the numerical field. Dashed orange is the analytical reference at the same positions.</p></main><script type="module" src="./field-solvers-ui.mjs"></script></body></html>

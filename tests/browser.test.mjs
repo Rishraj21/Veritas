@@ -28,3 +28,18 @@ test('simply supported beam and split uniform load', () => {
   assert.ok(Math.abs(a.stations[0].deflection+5*300*4**4/(384*2e6))<1e-15);
   assert.throws(()=>beam(model,[-1]));
 });
+
+import {axialBar,transport} from '../web/field-solvers.mjs';
+test('transport grid refinement, flux conservation and flow reversal',()=>{
+  for (const u of [3,-3]) for(const scheme of ['central','upwind']) {
+    const r=transport(80,1,u,1,scheme), coarse=transport(40,1,u,1,scheme);
+    assert.ok(r.residual<1e-12);
+    assert.ok(coarse.error/r.error>(scheme==='central'?3.7:1.85));
+  }
+  assert.throws(()=>transport(10,1,100,0.1,'central'));
+});
+test('bar nodal exactness, support force and distributed loading',()=>{
+  const r=axialBar(20,2,200e9,0.001,500,1000);
+  assert.ok(r.error<1e-14 && r.residual<1e-9 && Math.abs(r.reaction+2000)<1e-9);
+  assert.ok(Math.abs(r.y.at(-1)-(1000*2+500*4/2)/(200e9*0.001))<1e-14);
+});

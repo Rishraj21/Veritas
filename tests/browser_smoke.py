@@ -142,6 +142,16 @@ try:
         page.locator('#fields input').nth(3).fill('1')
         page.locator('#compute button').click()
         assert float(page.locator('#result dd').nth(1).inner_text()) == 300
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='One-dimensional field solvers').click()
+        assert 'cell flux imbalance' in page.locator('#result').inner_text()
+        page.select_option('#problem', 'bar')
+        assert 'Left reaction: -2000 N' in page.locator('#result').inner_text()
+        page.select_option('#problem', 'flow')
+        page.fill('#velocity', '10000')
+        page.select_option('#scheme', 'central')
+        page.locator('#compute button').click()
+        assert 'Peclet' in page.locator('#result').inner_text()
         browser.close()
 finally:
     server.shutdown()

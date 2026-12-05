@@ -28,6 +28,10 @@ Open **Planar truss analysis** for member forces, reactions and joint residuals,
 
 Open **Thermal calculations** for ideal-gas polytropic processes, Brayton cycles and parallel-flow or counterflow heat exchangers. The [thermal model guide](docs/curriculum/thermal.md) includes the API, sign conventions and a worked exchanger rating and sizing example.
 
+### Introductory CFD and FEA
+
+Open **One-dimensional field solvers** to compare steady finite-volume scalar transport and axial bar finite elements against analytical solutions. The [field solver guide](docs/curriculum/intro-field-solvers.md) includes Python APIs for cell sources, nonuniform elastic properties, distributed loads and support settlements, plus convergence results.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
