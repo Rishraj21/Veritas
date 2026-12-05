@@ -1,10 +1,19 @@
 import {flowModels, evaluateFlow} from './flow-lab.mjs';
 
+import {thermalModels, evaluateThermal} from './thermal.mjs';
+
+const thermal = new URLSearchParams(location.search).get('lab') === 'thermal';
+const models = thermal ? thermalModels : flowModels;
+const evaluate = thermal ? evaluateThermal : evaluateFlow;
+if (thermal) {
+  document.querySelector('h1').textContent = 'Thermal calculations';
+  document.title = 'Thermal calculations | Veritas';
+}
 const select = document.querySelector('#model');
 const fields = document.querySelector('#fields');
 const result = document.querySelector('#result');
 const groups = new Map();
-for (const model of flowModels) {
+for (const model of models) {
   if (!groups.has(model.topic)) {
     const group = document.createElement('optgroup');
     group.label = model.topic;
@@ -13,7 +22,7 @@ for (const model of flowModels) {
   }
   groups.get(model.topic).append(new Option(model.title, model.id));
 }
-function selected() { return flowModels.find(model => model.id === select.value); }
+function selected() { return models.find(model => model.id === select.value); }
 function render() {
   const model = selected();
   document.querySelector('#scope').textContent = model.scope;
@@ -35,7 +44,7 @@ document.querySelector('#compute').addEventListener('submit', event => {
   event.preventDefault();
   try {
     const model = selected();
-    const values = evaluateFlow(model.id, Array.from(fields.querySelectorAll('input'), input => input.valueAsNumber));
+    const values = evaluate(model.id, Array.from(fields.querySelectorAll('input'), input => input.valueAsNumber));
     const list = document.createElement('dl');
     values.forEach((value, i) => {
       const title = document.createElement('dt'), number = document.createElement('dd');

@@ -25,3 +25,25 @@ test('invalid dimension matrices', () => {
 });
 
 import './flow-lab.test.mjs';
+
+import {thermalModels,evaluateThermal} from '../web/thermal.mjs';
+test('thermal defaults and gas first law',()=>{
+  for (const m of thermalModels) assert.equal(evaluateThermal(m.id,m.fields.map(field=>field[1])).length,m.outputs.length);
+  for (const n of [1,1.000000000001,1.4]) {
+    const [p,t,w,du,q]=evaluateThermal('polytropic',[1e5,300,2,n,1004.5,287]);
+    assert.ok(Math.abs(q-du-w)<1e-9 && Math.abs(t/300-2*p/1e5)<1e-12);
+    if(n===1) assert.ok(Math.abs(w-287*300*Math.log(2))<1e-9);
+    if(n===1.4) assert.ok(Math.abs(q)<1e-9);
+  }
+  const cycle=evaluateThermal('brayton',[300,1400,8,1004.5,287,1,1]);
+  assert.ok(Math.abs(cycle[7]-(1-8**(-2/7)))<1e-12);
+});
+test('thermal exchanger energy balances, pinch and area',()=>{
+  for (const mode of ['parallel','counterflow']) {
+    const [q,h,c]=evaluateThermal('rating_'+mode,[400,300,1000,1000,1300]);
+    assert.ok(Math.abs(q-1000*(400-h))<1e-8 && Math.abs(q-1000*(c-300))<1e-8);
+    const [area]=evaluateThermal('area_'+mode,[q,650,400,h,300,c]);
+    assert.ok(Math.abs(area-2)<1e-12);
+  }
+  assert.throws(()=>evaluateThermal('area_parallel',[1000,500,350,310,300,320]));
+});

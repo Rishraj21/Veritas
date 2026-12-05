@@ -130,6 +130,18 @@ try:
         page.fill('#station', '5')
         page.locator('#form button').click()
         assert 'outside the beam' in page.locator('#output').inner_text()
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='Thermal calculations').click()
+        page.wait_for_selector('#model option', state='attached')
+        assert page.locator('h1').inner_text() == 'Thermal calculations'
+        for model_id in page.locator('#model option').evaluate_all('(opts) => opts.map(o => o.value)'):
+            page.select_option('#model', model_id)
+            page.locator('#compute button').click()
+            assert page.locator('#result dd').count() > 0, model_id
+        page.select_option('#model', 'polytropic')
+        page.locator('#fields input').nth(3).fill('1')
+        page.locator('#compute button').click()
+        assert float(page.locator('#result dd').nth(1).inner_text()) == 300
         browser.close()
 finally:
     server.shutdown()

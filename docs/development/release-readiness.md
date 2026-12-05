@@ -30,3 +30,7 @@ The 19-subject roadmap remains open. The Phase 0/1 candidate is suitable for rev
 ## Planar mechanics candidate
 
 The fluid candidate passed all seven PR checks on commit a00900c. The follow-up adds planar truss analysis, composite area properties, contact, particle motion and linear-elastic beam and stress calculations. Mechanics phases 2 and 3 have partial implementations. The [model guide](../curriculum/planar-mechanics.md) lists limits and outstanding topics. Phases 4–18 still require subject-level implementation and verification.
+
+## Thermal candidate
+
+The mechanics commit passed its PR checks at b60d191. The follow-up adds initial phase 4 and 5 implementations for ideal gases, an air-standard power cycle and sensible heat exchangers. See the [thermal model guide](../curriculum/thermal.md) for equations and limits. Phases 0–5 still have documented gaps. Phases 6–18 remain on the roadmap, alongside existing individual numerical demonstrations.

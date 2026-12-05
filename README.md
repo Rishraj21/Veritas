@@ -24,6 +24,10 @@ Open **Flow calculations** on the laboratory home page for the 31 applied-flow m
 
 Open **Planar truss analysis** for member forces, reactions and joint residuals, or **Simply supported beam** for support reactions, shear, moment, slope and deflection. Both accept user-defined loads and geometry. The [mechanics guide](docs/curriculum/planar-mechanics.md) includes Python examples, stress conventions and verification cases.
 
+### Engineering thermodynamics and heat transfer
+
+Open **Thermal calculations** for ideal-gas polytropic processes, Brayton cycles and parallel-flow or counterflow heat exchangers. The [thermal model guide](docs/curriculum/thermal.md) includes the API, sign conventions and a worked exchanger rating and sizing example.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
