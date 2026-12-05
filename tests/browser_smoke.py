@@ -17,6 +17,16 @@ try:
         page.select_option('#fluid-model','density')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='1000 kg/m³'
+        page.select_option('#fluid-model', 'reynolds')
+        page.locator('#fluid-form button').click()
+        assert page.locator('#fluid-output').inner_text() == '200000 1'
+        page.locator('#pi-form button').click()
+        groups = page.locator('#pi-output').inner_text().splitlines()
+        assert groups == ['Rank 3. Independent groups: 2.', 'Π1 = ρ^(-1) × U^(-1) × L^(-1) × μ',
+                          'Π2 = ρ^(-1) × U^(-2) × L^(-2) × F']
+        page.locator('#pi-form [name=variables]').fill('a,b')
+        page.locator('#pi-form button').click()
+        assert 'one variable name per matrix column' in page.locator('#pi-output').inner_text()
         page.select_option('#fluid-model','hydrostatic_pressure')
         page.locator('#fluid-form button').click()
         assert page.locator('#fluid-output').inner_text()=='19613.3 Pa'
@@ -89,6 +99,59 @@ try:
         page.select_option('#method','cg')
         page.click('#run');page.click('#cancel')
         assert page.locator('#output').inner_text()=='Cancelled.'
+        page.get_by_role('link', name='Flow calculations', exact=False).click()
+        page.wait_for_selector('#model option', state='attached')
+        ids = page.locator('#model option').evaluate_all('(options) => options.map(o => o.value)')
+        for model_id in ids:
+            page.select_option('#model', model_id)
+            page.locator('#compute button').click()
+            assert page.locator('#result dd').count() > 0, model_id
+        page.select_option('#model', 'area_mach_supersonic')
+        page.locator('#compute button').click()
+        assert abs(float(page.locator('#result dd').first.inner_text()) - 2) < 1e-9
+        page.select_option('#model', 'darcy_factor')
+        page.locator('#fields input').first.fill('3000')
+        page.locator('#compute button').click()
+        assert '4000' in page.locator('#result').inner_text()
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.wait_for_selector('#fluid-model option', state='attached')
+        page.get_by_role('link', name='Planar truss analysis').click()
+        assert page.locator('#results tbody tr').count() == 6
+        assert page.locator('#results tbody tr').first.locator('td').nth(1).inner_text() == '400'
+        truss_data = json.loads(page.locator('#model').input_value())
+        truss_data['joints'][2] = [2,0]
+        page.locator('#model').fill(json.dumps(truss_data))
+        page.locator('#form button').click()
+        assert page.locator('#message').inner_text() and page.locator('#results tbody tr').count() == 0
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='Simply supported beam').click()
+        assert '500 N (left), 500 N (right)' in page.locator('#output').inner_text()
+        page.select_option('#chart', 'deflection')
+        page.fill('#station', '5')
+        page.locator('#form button').click()
+        assert 'outside the beam' in page.locator('#output').inner_text()
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='Thermal calculations').click()
+        page.wait_for_selector('#model option', state='attached')
+        assert page.locator('h1').inner_text() == 'Thermal calculations'
+        for model_id in page.locator('#model option').evaluate_all('(opts) => opts.map(o => o.value)'):
+            page.select_option('#model', model_id)
+            page.locator('#compute button').click()
+            assert page.locator('#result dd').count() > 0, model_id
+        page.select_option('#model', 'polytropic')
+        page.locator('#fields input').nth(3).fill('1')
+        page.locator('#compute button').click()
+        assert float(page.locator('#result dd').nth(1).inner_text()) == 300
+        page.get_by_role('link', name='Numerical laboratory', exact=False).click()
+        page.get_by_role('link', name='One-dimensional field solvers').click()
+        assert 'cell flux imbalance' in page.locator('#result').inner_text()
+        page.select_option('#problem', 'bar')
+        assert 'Left reaction: -2000 N' in page.locator('#result').inner_text()
+        page.select_option('#problem', 'flow')
+        page.fill('#velocity', '10000')
+        page.select_option('#scheme', 'central')
+        page.locator('#compute button').click()
+        assert 'Peclet' in page.locator('#result').inner_text()
         browser.close()
 finally:
     server.shutdown()

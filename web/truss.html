@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planar truss | Veritas</title><style>
+:root{font:17px/1.5 system-ui,sans-serif;color:#183c3b;background:#f6f9f8}body{max-width:52rem;margin:2rem auto;padding:0 1rem}
+main{background:white;border:1px solid #c7d8d6;padding:clamp(1rem,4vw,2rem);border-radius:.6rem}
+a{color:#075b59}canvas{box-sizing:border-box;width:100%;background:#f1f6f6}label{display:block;font-weight:600}textarea{box-sizing:border-box;width:100%;font:1rem/1.45 monospace}
+button{font:inherit;background:#075b59;color:white;padding:.5rem 1rem;border:0;border-radius:.3rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid #ddd;padding:.3rem}#message{color:#833317}
+</style></head><body><a href="./index.html">← Numerical laboratory</a><h1>Planar truss</h1>
+<main><p>Use pin-connected straight members with loads at the joints. Positive member force is tension. Each support reaction acts along its supplied direction.</p>
+<canvas id="diagram" width="800" height="340" aria-label="Joint and member diagram. Coordinates and forces appear below."></canvas>
+<form id="form"><label for="model">Truss geometry and loads</label><p>Use metres and newtons. Members list two joint indices starting at 0. Supports list a joint and the x and y components of its reaction direction. Loads list one force pair per joint.</p>
+<textarea id="model" rows="7" spellcheck="false">{
+  "joints": [[0,0],[4,0],[2,3]],
+  "members": [[0,1],[0,2],[1,2]],
+  "supports": [[0,1,0],[0,0,1],[1,0,1]],
+  "loads": [[0,0],[0,0],[0,-1200]]
+}</textarea><button>Calculate forces</button></form>
+<p id="message" role="alert"></p><div id="results" aria-live="polite"></div></main>
+<script type="module" src="./truss-ui.mjs"></script></body></html>

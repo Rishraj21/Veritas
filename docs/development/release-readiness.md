@@ -20,3 +20,21 @@ FM03 merged at d2871eb47a0cfddb0fc734b51874db185fc2478c; verified seven successf
 ## FM04 completion candidate and FM05 — 2026-11-30
 
 Main bf06813a76651efb0de9e758b6e2efce3d7bef1b confirmed; PR #4 candidate run 46338027897 had all seven successful jobs. Merge-SHA workflow list empty. Added FM04 reaction/storage residual API and browser form including head/power; FM05 ideal pressure, stagnation, grade, Torricelli, Euler gradient, potential elements/superposition and cylinder point evaluation, with shared independent references and browser smoke additions. [Reading and measured prototype evidence](../research/phase-1-reading-notes-06.md). Candidate hosted CI pending. Separate open PR #5 changes FM03 documentation; this candidate does not modify that file or merge it. Next: verify this candidate, address CI failures first, integrate with expected HEAD, then FM06 dimensional analysis and FM07 laminar internal-flow refactor. Full 19-phase release remains seriously at risk; preserve coverage limits and avoid claiming completion. No deployment or external review.
+
+## Applied flow candidate — 2026-12-03
+
+This branch builds on the FM04/FM05 candidate from PR #6 (24e76fe, all seven PR jobs passed) and includes FM06 dimensional analysis. The [applied flow model guide](../curriculum/applied-flow.md) covers the implemented FM07–FM15 subset, model assumptions and independent checks. Legacy pipe and plate benchmarks now share the domain functions. All-new calculations run locally. The [fluid coverage ledger](../curriculum/fluid-mechanics.md) identifies outstanding work for each family.
+
+The 19-subject roadmap remains open. The Phase 0/1 candidate is suitable for review as educational software. Phases 2–18 have individual baseline examples in a few subjects and have not met their subject release gates. Publishing a proposed change does not issue a package release or establish experimental validation.
+
+## Planar mechanics candidate
+
+The fluid candidate passed all seven PR checks on commit a00900c. The follow-up adds planar truss analysis, composite area properties, contact, particle motion and linear-elastic beam and stress calculations. Mechanics phases 2 and 3 have partial implementations. The [model guide](../curriculum/planar-mechanics.md) lists limits and outstanding topics. Phases 4–18 still require subject-level implementation and verification.
+
+## Thermal candidate
+
+The mechanics commit passed its PR checks at b60d191. The follow-up adds initial phase 4 and 5 implementations for ideal gases, an air-standard power cycle and sensible heat exchangers. See the [thermal model guide](../curriculum/thermal.md) for equations and limits. Phases 0–5 still have documented gaps. Phases 6–18 remain on the roadmap, alongside existing individual numerical demonstrations.
+
+## Introductory CFD and FEA candidate
+
+The thermal commit passed its PR checks at a7a07f8. Phase 6 now includes conservative steady one-dimensional scalar transport. Phase 7 includes a two-node axial bar finite element with heterogeneous properties and multiple prescribed displacements. Python and browser checks exercise reference solutions, conservation, constraints and grid refinement. The [field solver guide](../curriculum/intro-field-solvers.md) records the tested scope. Phases 0–7 have partial implementations. Phases 8–18 retain their existing roadmap status.
