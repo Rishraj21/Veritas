@@ -58,6 +58,20 @@ try:
         page.locator('#kin-form button').click()
         kin=json.loads(page.locator('#kin-output').inner_text())
         assert abs(kin['finalPosition'][0]-1.5)<1e-12
+        page.locator('#balance-form button').click()
+        balance=json.loads(page.locator('#balance-output').inner_text())
+        assert balance['mass_residual']==0 and balance['wall_force']==[-1400,800,0]
+        assert balance['fluid_on_wall_moment']==[0,0,-800]
+        page.locator('#head-form button').click()
+        head=json.loads(page.locator('#head-output').inner_text())
+        assert abs(head['shaftPowerIntoFluid']-10000)<1e-8
+        page.locator('#bern-form button').click()
+        bern=json.loads(page.locator('#bern-output').inner_text())
+        assert bern['pressure2']==114000
+        assert abs(bern['gradeLines1'][1]-bern['gradeLines2'][1])<1e-12
+        page.locator('#cyl-form button').click()
+        cyl=json.loads(page.locator('#cyl-output').inner_text())
+        assert cyl['u']==6 and cyl['cp']==-3
         for method in ('multigrid','cg','wasm-cg'):
             page.select_option('#grid','63')
             page.select_option('#method',method)

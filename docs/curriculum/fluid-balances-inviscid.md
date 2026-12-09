@@ -1,0 +1,16 @@
+# FM04 and FM05 equation ledger (candidate follow-up)
+
+FM04 baseline merged at bf06813a76651efb0de9e758b6e2efce3d7bef1b, seven successful jobs in candidate run 46338027897. No merge-SHA workflow returned. New candidate extends fixed control volume with storage rates and reactions. All inputs are SI.
+
+- port_balance: each uniform planar port (rho, outward A vector, u vector, p, r), signed m=rho A·u, momentum m*u, angular moment m*(r×u); port pressure on fluid -pA and moment r×F.
+- control_volume_reaction: residual = dM/dt + outward mass flux; wall force = dP/dt + momentum flux - port pressure force - known force; wall moment analogous. Fluid-on-wall is the negative. Known forces exclude wall and port pressure, include gravity if applicable. Supply moments about one origin. No inference of geometry, moving boundaries, storage evolution, or support loads; nonzero mass residual is diagnostic not automatic rejection. Pressure datum must be consistent for all surfaces.
+- mechanical_head p/(rho g)+alpha v²/(2g)+z, alpha>=1. required_shaft_power rho*g*Q*(H2-H1+loss) is power into fluid, not motor input; steady single constant-density stream and nonnegative Q and loss.
+
+FM05 inviscid equations and APIs:
+- bernoulli_pressure = p1 + rho*(v1²-v2²)/2 + rho*g*(z1-z2), same streamline, steady, inviscid constant density, gravity only; pressure may be gauge, speed nonnegative. No pump, turbine, heat/work model or loss.
+- stagnation_pressure = p+rho*v²/2, equal height ideal deceleration. grade_lines returns (p/(rho*g)+z, HGL+v²/(2g)). torricelli_speed = sqrt(2*g*head), large reservoir and equal pressures.
+- euler_pressure_gradient = -rho*(a+[0,0,g]), local material acceleration supplied, gravity downward; no viscous stress.
+- potential_flow(x,y,uniform,elements): uniform velocity vector in m/s; each element (kind,cx,cy,strength), kind source (signed Q in m²/s; negative sink), vortex (Gamma in m²/s positive CCW), doublet (K in m³/s in W=K/(z-z0), +x axis). Returns u,v in m/s and phi,psi in m²/s with log reference length 1 m and principal atan2 branch. Singular center rejected even for zero strength; multivalued potential/streamfunction require branch awareness. Linear superposition applies to velocity, not pressure. Constant-density 2D potential flow away from singularities.
+- cylinder_flow(x,y,radius,U,Gamma): radius and U strictly positive; reject r<a, near-wall roundoff may require evaluating just exterior. Uniform +x plus doublet K=U*a² and central vortex; psi=U*y*(1-(a/r)²)-Gamma/(2pi)*ln(r/a); velocity via polar components; Cp=1-(speed/U)² neglecting gravity. No viscosity, wake, separation or real drag prediction; ideal lift per span -rho*U*Gamma (CCW sign), zero ideal dynamic drag.
+
+Browser forms for reaction/storage, power, Bernoulli and cylinder point evaluation. General element superposition API only, no contour plot or arbitrary body solver. JSON forms limited to 1000 ports; API not bounded. CPU direct double precision scalar calculations, no mandatory dependencies. Python sums use fsum and O(n) intermediate allocation; JS port/element accumulation uses fixed-size compensated sums. See [audit 06](../research/phase-1-reading-notes-06.md) for independent references and measured prototype comparisons. Shared tests and hosted Chromium assertions added, hosted verification pending; no external engineering sign-off.
