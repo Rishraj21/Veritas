@@ -213,9 +213,10 @@ def simulate_response(system, duration, step_size, *, kind="step"):
     requested_step = positive(step_size, "step_size")
     if kind not in ("step", "impulse"):
         raise ValueError("kind must be 'step' or 'impulse'")
-    steps = max(1, ceil(duration / requested_step))
-    if steps > 20000:
+    ratio = duration / requested_step
+    if not isfinite(ratio) or ratio > 20000:
         raise ValueError("response grid must not exceed 20001 samples")
+    steps = max(1, ceil(ratio))
     h = duration / steps
     n = system.order
     x = [0.0] * n
