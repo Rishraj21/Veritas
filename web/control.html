@@ -8,4 +8,9 @@
   "frequency_stop": 100,
   "frequency_samples": 40,
   "feedback_gain": 0
-}</textarea></label><button type="submit">Analyse system</button></form><pre id="control-output" aria-live="polite">Ready.</pre><svg id="control-trace" viewBox="0 0 640 240" role="img" aria-label="Time response"></svg><small id="control-range"></small></section><p>For a negative-feedback loop, set feedback_gain to the constant feedback-path gain H; zero leaves the plant open-loop. The impulse response reports any direct-feedthrough Dirac impulse weight separately. This is a bounded educational reference, not a general-purpose control-design or certification tool.</p><script type="module" src="./control-ui.mjs"></script></html>
+}</textarea></label><button type="submit">Analyse system</button></form><pre id="control-output" aria-live="polite">Ready.</pre><svg id="control-trace" viewBox="0 0 640 240" role="img" aria-label="Time response"></svg><small id="control-range"></small></section><section><h2>Arbitrary state-space model</h2><p>Continuous-time SISO model: x′ = Ax + Bu, y = Cx + Du. Up to six states.</p><label>State-space matrices (JSON)<textarea id="state-input" rows="10">{
+  "A": [[0, 1], [-4, -3]],
+  "B": [[0], [1]],
+  "C": [[1, 0]],
+  "D": 0
+}</textarea></label><button id="state-analyse" type="button">Check controllability and observability</button><pre id="state-output" aria-live="polite">Ready.</pre></section><p>For a negative-feedback loop, set feedback_gain to the constant feedback-path gain H; zero leaves the plant open-loop. The impulse response reports any direct-feedthrough Dirac impulse weight separately. This is a bounded educational reference, not a general-purpose control-design or certification tool.</p><script type="module" src="./control-ui.mjs"></script></html>
