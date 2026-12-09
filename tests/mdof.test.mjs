@@ -26,3 +26,5 @@ test('120 manufactured eigensystems, energy and harmonic residual',()=>{
  for(let i=0;i<n;i++){let rr=-F[i],ii=0;for(let j=0;j<n;j++){const D=K[i][j]-(i===j?w*w*m[i]:0),C=w*(beta*K[i][j]+(i===j?alpha*m[i]:0));rr+=D*H.real[j]-C*H.imag[j];ii+=D*H.imag[j]+C*H.real[j];}near(rr,0);near(ii,0);}
  }
 });
+
+test('64 DOF fixed-end chain spectrum',()=>{const n=64,K=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?2:Math.abs(i-j)===1?-1:0));const r=analyze(Array(n).fill(1),K);r.eigenvalues.forEach((x,j)=>near(x,2-2*Math.cos((j+1)*Math.PI/(n+1))));assert.ok(r.scaled_residual<1e-11);});
