@@ -48,9 +48,17 @@ const add=(a,b)=>({real:a.real+b.real,imag:a.imag+b.imag});
 function polyval(a,z){let v={real:0,imag:0};for(const c of a)v=add(mul(v,z),{real:c,imag:0});return v;}
 export function frequencyResponse(system,omegaRadS){
  const omega=finite(omegaRadS,'omega_rad_s');if(omega<0)throw Error('omega_rad_s must be nonnegative');
- const z={real:0,imag:omega},n=polyval(system.numerator,z),d=polyval(system.denominator,z),den=d.real*d.real+d.imag*d.imag;
- if(den===0)throw Error('frequency lies on a pole');
- const real=(n.real*d.real+n.imag*d.imag)/den,imag=(n.imag*d.real-n.real*d.imag)/den,magnitude=Math.hypot(real,imag),phase=Math.atan2(imag,real);
+ const z={real:0,imag:omega},n=polyval(system.numerator,z),d=polyval(system.denominator,z);
+ if(d.real===0&&d.imag===0)throw Error('frequency lies on a pole');
+ let real,imag;
+ if(Math.abs(d.real)>=Math.abs(d.imag)){
+  const ratio=d.imag/d.real,den=d.real+d.imag*ratio;
+  real=(n.real+n.imag*ratio)/den;imag=(n.imag-n.real*ratio)/den;
+ }else{
+  const ratio=d.real/d.imag,den=d.imag+d.real*ratio;
+  real=(n.real*ratio+n.imag)/den;imag=(n.imag*ratio-n.real)/den;
+ }
+ const magnitude=Math.hypot(real,imag),phase=Math.atan2(imag,real);
  [real,imag,magnitude,phase].forEach(x=>finite(x,'frequency response'));
  return {omega_rad_s:omega,real,imag,magnitude,phase_rad:phase};
 }
