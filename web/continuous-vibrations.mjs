@@ -4,11 +4,15 @@ const CANT=[1.875104068711961,4.694091132974174,7.854757438237612,10.99554073487
 const CLAMP=[4.730040744862704,7.853204624095838,10.99560783800167,14.137165491257,17.278759657399,20.420352245626,23.56194490204,26.7035375555];
 const samples=Array.from({length:41},(_,i)=>i/40);
 function beamShape(lambda,x,boundary){
- const ch=Math.cosh(lambda),co=Math.cos(lambda),sh=Math.sinh(lambda),si=Math.sin(lambda);
- if(boundary==='cantilever'){const s=(ch+co)/(sh+si);return Math.cosh(lambda*x)-Math.cos(lambda*x)-s*(Math.sinh(lambda*x)-Math.sin(lambda*x));}
- if(boundary==='fixed-fixed'){const s=(ch-co)/(sh-si);return Math.cosh(lambda*x)-Math.cos(lambda*x)-s*(Math.sinh(lambda*x)-Math.sin(lambda*x));}
- if(boundary==='free-free'){const s=-(ch-co)/(sh-si);return Math.cosh(lambda*x)+Math.cos(lambda*x)+s*(Math.sinh(lambda*x)+Math.sin(lambda*x));}
- return Math.sin(lambda*x);
+ const e=Math.exp(-lambda),e2=e*e,co=Math.cos(lambda),si=Math.sin(lambda),z=lambda*x;
+ let s;
+ if(boundary==='cantilever')s=(1+e2+2*co*e)/(1-e2+2*si*e);
+ else if(boundary==='fixed-fixed')s=(1+e2-2*co*e)/(1-e2-2*si*e);
+ else if(boundary==='free-free')s=-(1+e2-2*co*e)/(1-e2-2*si*e);
+ else return Math.sin(z);
+ const ep=Math.exp(z),em=Math.exp(-z);
+ if(boundary==='free-free')return ((1+s)*ep+(1-s)*em)/2+Math.cos(z)+s*Math.sin(z);
+ return ((1-s)*ep+(1+s)*em)/2-Math.cos(z)+s*Math.sin(z);
 }
 export function continuous_modes(model){
  if(!model||typeof model!=='object'||Array.isArray(model))throw Error('Model must be a JSON object');
