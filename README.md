@@ -36,6 +36,8 @@ Open **One-dimensional field solvers** to compare steady finite-volume scalar tr
 
 Open **Mechanical vibrations** for linear SDOF free, step, impulse and harmonic response, isolation ratios and damping estimation. See the [vibration model guide](docs/curriculum/vibrations.md) for limits and verification.
 
+Open **Multi-DOF modal analysis** for dense symmetric stiffness models with 1–64 positive diagonal masses, modal frequencies, free response and proportional-damped harmonic response. The [MDOF guide](docs/curriculum/mdof.md) documents the browser solver, optional NumPy reference and numerical limitations.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
