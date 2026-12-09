@@ -1,5 +1,5 @@
 """Closed-form continuous-member vibration frequencies and mode shapes (SI)."""
-from math import cos, cosh, pi, sin, sinh, sqrt, isfinite
+from math import cos, exp, pi, sin, sqrt, isfinite
 
 _CANT = (1.875104068711961, 4.694091132974174, 7.854757438237612,
          10.995540734875467, 14.13716839104647, 17.27875953208824,
@@ -24,7 +24,7 @@ def _positive(value, name):
 
 
 def _beam_shape(lam, x, boundary):
-    e, z = __import__("math").exp(-lam), lam*x
+    e, z = exp(-lam), lam*x
     e2, co, si = e*e, cos(lam), sin(lam)
     if boundary == "cantilever":
         s = (1 + e2 + 2*co*e) / (1 - e2 + 2*si*e)
