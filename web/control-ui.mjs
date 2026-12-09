@@ -1,4 +1,4 @@
-import * as c from './control.mjs';
+import * as c from './control.mjs';\nimport * as ss from './state-space.mjs';
 const $=id=>document.getElementById(id),form=$('control-form'),input=$('control-input'),output=$('control-output'),svg=$('control-trace'),range=$('control-range');
 function clear(){svg.replaceChildren();range.textContent='';}
 function plot(time,values){
@@ -30,3 +30,12 @@ form.addEventListener('submit',event=>{
  }catch(error){clear();output.textContent='Error: '+error.message;}
 });
 form.requestSubmit();
+
+const stateInput=$('state-input'),stateOutput=$('state-output');
+$('state-analyse').addEventListener('click',()=>{
+ try{
+  const model=JSON.parse(stateInput.value);
+  const result=ss.structuralAnalysis(ss.stateSpaceModel(model.A,model.B,model.C,model.D??0));
+  stateOutput.textContent=JSON.stringify(result,null,2);
+ }catch(error){stateOutput.textContent='Error: '+error.message;}
+});
