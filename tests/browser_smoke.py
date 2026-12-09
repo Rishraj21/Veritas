@@ -187,7 +187,7 @@ try:
         page.fill('#continuous-input','{"kind":"string","length":1,"tension":0,"linear_density":1}')
         page.locator('#continuous-form button').click()
         assert 'tension must be positive' in page.locator('#continuous-output').inner_text()
-        page.get_by_role('link',name='Laboratory home').click()
+        page.get_by_role('link',name='Numerical laboratory').click()
         page.get_by_role('link',name='Control systems').click()
         page.wait_for_function("document.querySelector('#control-output').textContent.startsWith('{')")
         control=json.loads(page.locator('#control-output').inner_text())
