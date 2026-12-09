@@ -49,3 +49,5 @@ import './vibrations.test.mjs';
 import './modal.test.mjs';
 
 import './mdof.test.mjs';
+
+import './continuous-vibrations.test.mjs';
