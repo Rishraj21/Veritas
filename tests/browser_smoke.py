@@ -177,7 +177,7 @@ try:
         page.fill('#mdof-input','{"masses":[0],"K":[[1]]}')
         page.locator('#mdof-form button').click()
         assert 'Masses must be positive' in page.locator('#mdof-output').inner_text()
-        page.get_by_role('link',name='Numerical laboratory',exact=False).click()
+        page.get_by_role('link',name='Laboratory home').click()
         page.get_by_role('link',name='Continuous-member vibrations').click()
         page.wait_for_function("document.querySelector('#continuous-output').textContent.startsWith('{')")
         continuous=json.loads(page.locator('#continuous-output').inner_text())
