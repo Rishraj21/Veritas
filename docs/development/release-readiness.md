@@ -58,3 +58,7 @@ Added closed-form string, axial-rod and torsional-shaft wave modes, plus Euler�
 ## Verification correction — MDOF PR #11
 
 GitHub Actions runs 48418861539 and 48418845924 (pull_request) and 48418838369 (push) all completed successfully. Job steps confirm pytest on standard Python 3.10–3.13 and accelerated Python 3.10/3.13, Node browser tests and Playwright Chromium smoke. The 64-DOF regression and MDOF browser smoke were included. PR #11 remains open and unmerged; main remains unchanged.
+
+## Continuous-member vibration verification — 2026-12-10
+
+Candidate code commit `de2913fb0f6a31ccde087dac76ee0c24b5bafd84` passed all seven jobs in GitHub Actions PR run [48424485119](https://github.com/Rishraj21/Veritas/actions/runs/48424485119): standard Python 3.10–3.13, accelerated Python 3.10/3.13, Node browser regression tests and Playwright Chromium smoke. The initial browser smoke run [48423961883](https://github.com/Rishraj21/Veritas/actions/runs/48423961883) failed only on an incorrect home-link selector; corrected to the actual `Laboratory home` link and verified on the successful run. PR #12 remains open and unmerged, stacked on PR #11. Main remains at `807f71a23db3d3572d6f07e8a4db650078fe1298`. No physical test, external engineering review, release or deployment claimed.
