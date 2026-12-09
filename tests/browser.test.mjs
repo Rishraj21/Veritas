@@ -51,3 +51,7 @@ import './modal.test.mjs';
 import './mdof.test.mjs';
 
 import './continuous-vibrations.test.mjs';
+
+import './control.test.mjs';
+
+import './state-space.test.mjs';

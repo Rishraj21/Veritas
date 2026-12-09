@@ -40,6 +40,8 @@ Open **Multi-DOF modal analysis** for dense symmetric stiffness models with 1–
 
 Open **Continuous-member vibrations** for analytical natural frequencies and sampled mode shapes of taut strings, axial rods, torsional shafts and Euler–Bernoulli beams. The [continuous-vibration guide](docs/curriculum/continuous-vibrations.md) records wave equations, boundary roots, assumptions and verification.
 
+Open **Control systems** for proper continuous-time SISO transfer functions through second order, poles/zeros, first/second-order Routh checks, constant negative feedback, RK4 step/impulse response and frequency sweeps. The [control-systems guide](docs/curriculum/control-systems.md) documents the companion realization, assumptions and limits.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:

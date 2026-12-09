@@ -187,6 +187,17 @@ try:
         page.fill('#continuous-input','{"kind":"string","length":1,"tension":0,"linear_density":1}')
         page.locator('#continuous-form button').click()
         assert 'tension must be positive' in page.locator('#continuous-output').inner_text()
+        page.get_by_role('link',name='Numerical laboratory').click()
+        page.get_by_role('link',name='Control systems').click()
+        page.wait_for_function("document.querySelector('#control-output').textContent.startsWith('{')")
+        control=json.loads(page.locator('#control-output').inner_text())
+        assert control['analysis']['stability']=='stable'
+        assert len(control['analysis']['poles'])==2
+        assert control['response']['sample_count']==101
+        assert len(control['frequency_response'])==40
+        page.fill('#control-input',json.dumps({'numerator':[1,0,0],'denominator':[1,1]}))
+        page.locator('#control-form button').click()
+        assert page.locator('#control-output').inner_text().startswith('Error:')
         browser.close()
 finally:
     server.shutdown()
