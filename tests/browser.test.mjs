@@ -52,4 +52,6 @@ import './mdof.test.mjs';
 
 import './continuous-vibrations.test.mjs';
 
-import './control.test.mjs';\n\nimport './state-space.test.mjs';\n
+import './control.test.mjs';
+
+import './state-space.test.mjs';
