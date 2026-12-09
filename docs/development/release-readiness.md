@@ -38,3 +38,15 @@ The mechanics commit passed its PR checks at b60d191. The follow-up adds initial
 ## Introductory CFD and FEA candidate
 
 The thermal commit passed its PR checks at a7a07f8. Phase 6 now includes conservative steady one-dimensional scalar transport. Phase 7 includes a two-node axial bar finite element with heterogeneous properties and multiple prescribed displacements. Python and browser checks exercise reference solutions, conservation, constraints and grid refinement. The [field solver guide](../curriculum/intro-field-solvers.md) records the tested scope. Phases 0–7 have partial implementations. Phases 8–18 retain their existing roadmap status.
+
+## Integrated phases 0–7 and Phase 8 candidate — 2026-12-10
+
+PR #7 at 646aad0fb7a9ead4f2bfe738acb45a92791b807d passed seven hosted jobs in 47559614119. Retargeted to main after verifying main 79c8a7bdc0cef839931e8c8eefccd83abd4aa065 had identical tree to previous PR base 24e76fe3d04bd311bf2d2fd0d6da324c122d5be9. Merged as 807f71a23db3d3572d6f07e8a4db650078fe1298; merge tree identical to tested candidate; no merge-SHA workflow returned at check. Phases 0–7 partial and integrated. Deadline missed; no full release. Phase 8 candidate adds exact viscous SDOF free/step/impulse, harmonic and base/force transmissibility, logarithmic decrement and browser plot. [Derivation, source review, limitations and prototype measurements](../curriculum/vibrations.md). Production CI pending. Next verify candidate, complete modal/continuous vibration scope and proceed to control systems. No external deployment or review.
+
+## Two-mass modal candidate — 2026-12-10
+
+Based on Phase 8 SDOF commit 477aab8 (PR CI run 48416223636 successful). Added two-DOF modes, undamped free response and Rayleigh-damped harmonic response with Python/JS tests, browser calculator and [model ledger](../curriculum/modal-analysis.md). Local 300-case independent Python comparisons and 300 JavaScript physical checks passed; hosted integration and live UI verification pending. Phase 8 partial; general MDOF, continuous vibration and phases 9–18 remain open. Deadline missed; no release claim.
+
+## Dense MDOF candidate — 2026-12-10
+
+PR #9 head b078d4c passed hosted workflow 48417693397. Added bounded dense modal analysis (positive diagonal masses, symmetric stiffness), browser Jacobi solver, optional NumPy reference, undamped free and Rayleigh-damped harmonic response, JSON browser calculator, regression and smoke tests. 120 manufactured JS cases, sizes 2–16, passed eigenvalue, residual, orthogonality, energy and dynamic stiffness checks in sandbox. See [MDOF guide](../curriculum/mdof.md). Python reference and hosted integration not yet verified; 64-DOF boundary test added but not yet run. Phase 8 partial; continuous structures and remaining vibration topics open. Next: continuous strings, rods and beams, then Phase 9. No merge or release claim.

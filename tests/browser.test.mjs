@@ -43,3 +43,9 @@ test('bar nodal exactness, support force and distributed loading',()=>{
   assert.ok(r.error<1e-14 && r.residual<1e-9 && Math.abs(r.reaction+2000)<1e-9);
   assert.ok(Math.abs(r.y.at(-1)-(1000*2+500*4/2)/(200e9*0.001))<1e-14);
 });
+
+import './vibrations.test.mjs';
+
+import './modal.test.mjs';
+
+import './mdof.test.mjs';

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veritas | Multi-DOF modal analysis</title><style>body{font:16px/1.5 system-ui;max-width:850px;margin:32px auto;padding:0 16px;background:#f5f9f9;color:#16333a}section{background:white;border:1px solid #d0e0df;border-radius:10px;padding:20px}label{display:block;margin:10px 0}textarea{box-sizing:border-box;width:100%;font:14px monospace;padding:10px}button{font:inherit;background:#075b59;color:white;border:0;padding:10px;border-radius:6px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f4;padding:12px}</style><a href="./index.html">Laboratory home</a><h1>Multi-DOF modal analysis</h1><p>Enter 1–64 positive masses and a symmetric positive semidefinite stiffness matrix in SI units. The JSON example is a three-mass fixed-end chain. Mode vectors are rows; signs and repeated-mode bases are arbitrary.</p><section><form id="mdof-form"><label>Model and excitation (JSON)<textarea id="mdof-input" rows="14" required>{
+  "masses": [1,1,1],
+  "K": [[2,-1,0],[-1,2,-1],[0,-1,2]],
+  "x0": [1,0,0],
+  "v0": [0,0,0],
+  "t": 1,
+  "omega": 1,
+  "force": [1,0,0],
+  "alpha": 0.2,
+  "beta": 0.01
+}</textarea></label><button type="submit">Calculate modes and response</button></form><pre id="mdof-output" aria-live="polite">Ready.</pre></section><p>Undamped free motion and proportional-damped harmonic response only. Small scaled eigenvalues are treated as zero and flagged as unresolved. Verify near-resonant or ill-conditioned results independently.</p><script type="module" src="./mdof-ui.mjs"></script></html>
