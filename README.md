@@ -38,6 +38,8 @@ Open **Mechanical vibrations** for linear SDOF free, step, impulse and harmonic 
 
 Open **Multi-DOF modal analysis** for dense symmetric stiffness models with 1–64 positive diagonal masses, modal frequencies, free response and proportional-damped harmonic response. The [MDOF guide](docs/curriculum/mdof.md) documents the browser solver, optional NumPy reference and numerical limitations.
 
+Open **Continuous-member vibrations** for analytical natural frequencies and sampled mode shapes of taut strings, axial rods, torsional shafts and Euler–Bernoulli beams. The [continuous-vibration guide](docs/curriculum/continuous-vibrations.md) records wave equations, boundary roots, assumptions and verification.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
