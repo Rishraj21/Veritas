@@ -36,7 +36,7 @@ B=\begin{bmatrix}0\\1\end{bmatrix},\quad
 C=\begin{bmatrix}b_0-Da_0 & b_1-Da_1\end{bmatrix},\quad D=b_2,
 \]
 
-where the numerator is padded to \(b_2s^2+b_1s+b_0\). The implementation exposes this realization but does not accept arbitrary user-supplied state-space matrices yet.
+where the numerator is padded to \(b_2s^2+b_1s+b_0\). The transfer-function calculator exposes this realization. A separate arbitrary state-space API now accepts user-supplied SISO matrices A, B, C and D (one input and one output, 1–6 states).
 
 ## Poles, zeros and stability
 
@@ -85,4 +85,4 @@ Browser: open **Control systems — continuous-time SISO** from the laboratory h
 
 Tests use independent closed-form values for a first-order exponential response and an underdamped second-order step response, known pole locations, direct-feedthrough impulse weighting, frequency response, and negative-feedback coefficient algebra. Both Python and JavaScript implementations are kept in parity.
 
-Current scope excludes higher-order polynomials, MIMO systems, delays, arbitrary state-space input, controllability/observability, root locus, PID design, discrete-time/z-domain control, saturation, anti-windup, nonlinear plants, actuator/sensor models, noise, robust control, and hardware-in-the-loop validation. No physical experiment or external engineering review is claimed. This is an educational analytical/numerical reference, not a certified controller-design tool.
+## Arbitrary state-space structural tests\n\nFor a supplied realization, the controllability matrix is \(\\mathcal{C}=[B\\ AB\\ \cdots\\ A^{n-1}B]\\), and the observability matrix is \(\\mathcal{O}=[C^T\\ (CA)^T\\ \cdots\\ (CA^{n-1})^T]^T\\). The model is controllable when \(\\operatorname{rank}(\\mathcal{C})=n\\), and observable when \(\\operatorname{rank}(\\mathcal{O})=n\\). Veritas constructs these matrices directly and estimates rank using scaled partial-pivot Gaussian elimination with a user-selectable positive tolerance (default \(10^{-10}\)). Near-singular matrices can change classification with scaling/tolerance; inspect matrices and ranks rather than treating the Boolean result as an absolute physical fact.\n\nThe Python API is `state_space_model(A, B, C, D=0)` followed by `structural_analysis(model)`. Browser users can enter the same matrices in the state-space panel. This generic state-space path is separate from transfer-function conversion; no eigenvalue solver or arbitrary state-space time-response integrator is implied.\n\nCurrent scope excludes higher-order transfer-function polynomials, MIMO systems, delays, root locus, PID design, discrete-time/z-domain control, saturation, anti-windup, nonlinear plants, actuator/sensor models, noise, robust control, and hardware-in-the-loop validation. No physical experiment or external engineering review is claimed. This is an educational analytical/numerical reference, not a certified controller-design tool.
