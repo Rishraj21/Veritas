@@ -42,3 +42,7 @@ The thermal commit passed its PR checks at a7a07f8. Phase 6 now includes conserv
 ## Integrated phases 0–7 and Phase 8 candidate — 2026-12-10
 
 PR #7 at 646aad0fb7a9ead4f2bfe738acb45a92791b807d passed seven hosted jobs in 47559614119. Retargeted to main after verifying main 79c8a7bdc0cef839931e8c8eefccd83abd4aa065 had identical tree to previous PR base 24e76fe3d04bd311bf2d2fd0d6da324c122d5be9. Merged as 807f71a23db3d3572d6f07e8a4db650078fe1298; merge tree identical to tested candidate; no merge-SHA workflow returned at check. Phases 0–7 partial and integrated. Deadline missed; no full release. Phase 8 candidate adds exact viscous SDOF free/step/impulse, harmonic and base/force transmissibility, logarithmic decrement and browser plot. [Derivation, source review, limitations and prototype measurements](../curriculum/vibrations.md). Production CI pending. Next verify candidate, complete modal/continuous vibration scope and proceed to control systems. No external deployment or review.
+
+## Two-mass modal candidate — 2026-12-10
+
+Based on Phase 8 SDOF commit 477aab8 (PR CI run 48416223636 successful). Added two-DOF modes, undamped free response and Rayleigh-damped harmonic response with Python/JS tests, browser calculator and [model ledger](../curriculum/modal-analysis.md). Local 300-case independent Python comparisons and 300 JavaScript physical checks passed; hosted integration and live UI verification pending. Phase 8 partial; general MDOF, continuous vibration and phases 9–18 remain open. Deadline missed; no release claim.
