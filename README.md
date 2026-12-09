@@ -32,6 +32,10 @@ Open **Thermal calculations** for ideal-gas polytropic processes, Brayton cycles
 
 Open **One-dimensional field solvers** to compare steady finite-volume scalar transport and axial bar finite elements against analytical solutions. The [field solver guide](docs/curriculum/intro-field-solvers.md) includes Python APIs for cell sources, nonuniform elastic properties, distributed loads and support settlements, plus convergence results.
 
+### Mechanical vibrations
+
+Open **Mechanical vibrations** for linear SDOF free, step, impulse and harmonic response, isolation ratios and damping estimation. See the [vibration model guide](docs/curriculum/vibrations.md) for limits and verification.
+
 ## Quick start
 
 Python 3.10+; no mandatory runtime dependencies. Optional acceleration is available. The distribution is named `veritas-eng`; Python imports and the CLI remain `veritas`. Install from this repository:
