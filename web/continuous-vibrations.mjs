@@ -21,7 +21,7 @@ export function continuous_modes(model){
   const raw=samples.map(shapeFn),peak=Math.max(...raw.map(Math.abs));
   const shape=peak?raw.map(v=>v/peak):raw;
   const omega=rigid?0:(kind==='beam'?lambda*lambda*frequency_scale/(length*length):lambda*wave_speed/length);
-  modes.push({index,harmonic,family:rigid?'rigid-body':'elastic',rigid_body:rigid,dimensionless_root:lambda,beta_per_m:lambda/length,omega_rad_s:finite(omega,'natural frequency'),frequency_hz:finite(omega/(2*Math.PI),'frequency'),shape_samples:samples.map((x,i)=>({x_over_L:x,amplitude:finite(shape[i],'mode shape')}))});
+  modes.push({index:modes.length,harmonic,family:rigid?'rigid-body':'elastic',rigid_body:rigid,dimensionless_root:lambda,beta_per_m:lambda/length,omega_rad_s:finite(omega,'natural frequency'),frequency_hz:finite(omega/(2*Math.PI),'frequency'),shape_samples:samples.map((x,i)=>({x_over_L:x,amplitude:finite(shape[i],'mode shape')}))});
  };
  if(kind==='string'){
   const tension=positive(model.tension,'tension'),mu=positive(model.linear_density,'linear_density');
