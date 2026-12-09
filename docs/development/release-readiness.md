@@ -50,3 +50,11 @@ Based on Phase 8 SDOF commit 477aab8 (PR CI run 48416223636 successful). Added t
 ## Dense MDOF candidate — 2026-12-10
 
 PR #9 head b078d4c passed hosted workflow 48417693397. Added bounded dense modal analysis (positive diagonal masses, symmetric stiffness), browser Jacobi solver, optional NumPy reference, undamped free and Rayleigh-damped harmonic response, JSON browser calculator, regression and smoke tests. 120 manufactured JS cases, sizes 2–16, passed eigenvalue, residual, orthogonality, energy and dynamic stiffness checks in sandbox. See [MDOF guide](../curriculum/mdof.md). Python reference and hosted integration not yet verified; 64-DOF boundary test added but not yet run. Phase 8 partial; continuous structures and remaining vibration topics open. Next: continuous strings, rods and beams, then Phase 9. No merge or release claim.
+
+## Continuous-member vibration candidate — 2026-12-10
+
+Added closed-form string, axial-rod and torsional-shaft wave modes, plus Euler–Bernoulli beam frequencies/mode shapes for simply-supported, cantilever, fixed-fixed and free-free boundaries. Free-free rigid-body modes are explicit. Python and browser JavaScript implementations, analytical regression tests, browser JSON calculator and research guide added. Research reviewed IIT/IISc NPTEL, A.F. Bower Applied Mechanics of Solids and MIT OCW 2.003SC. New candidate CI and Playwright smoke pending; no physical experiment or external engineering review claimed. Limits: uniform members, linear small-amplitude vibration, no damping/attachments/foundation; Euler–Bernoulli neglects shear and rotary inertia.
+
+## Verification correction — MDOF PR #11
+
+GitHub Actions runs 48418861539 and 48418845924 (pull_request) and 48418838369 (push) all completed successfully. Job steps confirm pytest on standard Python 3.10–3.13 and accelerated Python 3.10/3.13, Node browser tests and Playwright Chromium smoke. The 64-DOF regression and MDOF browser smoke were included. PR #11 remains open and unmerged; main remains unchanged.
