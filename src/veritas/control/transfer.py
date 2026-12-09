@@ -7,7 +7,7 @@ real-coefficient and has dynamic order one or two.
 from dataclasses import dataclass
 from cmath import phase
 from math import ceil, copysign, exp, isfinite, log, pi, sin, cos, sqrt
-from ._validation import finite, positive, count
+from ..math._validation import finite, positive, count
 
 
 @dataclass(frozen=True)
