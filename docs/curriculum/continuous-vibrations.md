@@ -22,3 +22,7 @@ Uniform prismatic geometry and material, constant coefficients, linear elasticit
 ## Verification
 
 JavaScript and Python implementations share model schema and formula conventions. Regression cases check string/rod/shaft wave speeds, fixed-free half-wave roots, free-free rigid modes, simply-supported beam roots, cantilever and fixed-fixed roots, beam shape endpoints, and invalid inputs. Browser smoke opens the calculator and checks the cantilever first root. These are analytical regression checks, not a measured physical validation. Hosted CI status is recorded separately in release readiness.
+
+## Hosted verification record
+
+On candidate code commit `de2913fb0f6a31ccde087dac76ee0c24b5bafd84`, GitHub Actions pull-request run [48424485119](https://github.com/Rishraj21/Veritas/actions/runs/48424485119) completed successfully: standard Python 3.10–3.13, accelerated Python 3.10 and 3.13 (including NumPy/SciPy extras), Node browser regression suite, and Playwright Chromium UI smoke. The smoke checks the cantilever calculator's four-mode default, first dimensionless root and invalid-tension handling. An earlier smoke attempt failed because the test selected a home-link label that did not exist on the MDOF page; the selector was corrected to `Laboratory home` and the complete rerun passed. This verifies software regression behavior, not experimental accuracy.
