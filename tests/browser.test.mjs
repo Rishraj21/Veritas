@@ -45,3 +45,5 @@ test('bar nodal exactness, support force and distributed loading',()=>{
 });
 
 import './vibrations.test.mjs';
+
+import './modal.test.mjs';

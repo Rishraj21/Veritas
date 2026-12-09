@@ -22,3 +22,7 @@ Research inspected 2026-12-10: Hallauer, Introduction to Linear Time-Invariant D
 Sandbox prototype comparison (2026-12-10): 270 seeded cases, damping ratios 0 to 100 including 1±1e-9, against SciPy matrix exponential of [[0,1],[-k/m,-c/m]]. Max component error scaled by 1+abs(reference) = 1.3593e-13. Six phasor checks passed. At m=2,c=4,k=50,x0=.1,v0=.2,t=.3, minimum of three 3000-call timing runs: direct prototype 0.437 µs/call, matrix exponential 11.637 µs/call. Separate 100-call tracemalloc peaks 88 and 1364 bytes, respectively; native allocation and process RSS not captured. Prototype timings exclude production validation; not browser benchmarks. Direct closed form selected for transparency, constant memory and low overhead. Shared hand fixtures, energy decay, semigroup, isolation and invalid tests added; optional SciPy comparison repeats seeded cases. Hosted production tests pending.
 
 Remaining: general MDOF modes and forced response, modal superposition, continuous beams/shafts, Coulomb damping, rotating unbalance convenience API, arbitrary excitation, instrumentation and experimental verification. Phase 8 partial.
+
+## Two-mass extension candidate
+
+See [modal analysis](modal-analysis.md) for the two-DOF model, independent comparisons and remaining limits. General MDOF remains open.
