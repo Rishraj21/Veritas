@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veritas | Continuous vibrations</title><style>body{font:16px/1.5 system-ui;max-width:850px;margin:32px auto;padding:0 16px;background:#f5f9f9;color:#16333a}section{background:white;border:1px solid #d0e0df;border-radius:10px;padding:20px}label{display:block;margin:10px 0}textarea{box-sizing:border-box;width:100%;font:14px monospace;padding:10px}button{font:inherit;background:#075b59;color:white;border:0;padding:10px;border-radius:6px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f4;padding:12px}</style><a href="./index.html">Numerical laboratory</a><h1>Continuous-member vibrations</h1><p>Uniform-member analytical modes in SI units. Edit the JSON model and calculate natural frequencies and sampled mode shapes. Count requests elastic modes; free-free models also include rigid-body modes.</p><section><form id="continuous-form"><label>Model (JSON)<textarea id="continuous-input" rows="16" required>{
+  "kind": "beam",
+  "boundary": "cantilever",
+  "length": 1.2,
+  "count": 4,
+  "youngs_modulus": 200000000000,
+  "density": 7800,
+  "area": 0.0004,
+  "second_moment": 1.333333333e-8
+}</textarea></label><button type="submit">Calculate natural modes</button></form><pre id="continuous-output" aria-live="polite">Ready.</pre></section><p>String: tension and linear density. Rod: Young's modulus and density. Shaft: shear modulus and density. Beam: Young's modulus, density, area and second moment of area. This is a one-dimensional analytical reference, not an FEA model.</p><script type="module" src="./continuous-vibrations-ui.mjs"></script></html>
