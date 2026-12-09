@@ -168,6 +168,15 @@ try:
         page.select_option('#vibration-form [name=mode]','step')
         page.locator('#vibration-form button').click()
         assert page.locator('#trace polyline').count()==1
+        page.get_by_role('link',name='Numerical laboratory',exact=False).click()
+        page.get_by_role('link',name='Multi-DOF modal analysis').click()
+        page.wait_for_function("document.querySelector('#mdof-output').textContent.startsWith('{')")
+        mdof=json.loads(page.locator('#mdof-output').inner_text())
+        assert len(mdof['omega'])==3 and abs(mdof['eigenvalues'][0]-(2-2**.5))<1e-10
+        assert mdof['scaled_residual']<1e-11 and len(mdof['harmonic']['real'])==3
+        page.fill('#mdof-input','{"masses":[0],"K":[[1]]}')
+        page.locator('#mdof-form button').click()
+        assert 'Masses must be positive' in page.locator('#mdof-output').inner_text()
         browser.close()
 finally:
     server.shutdown()
