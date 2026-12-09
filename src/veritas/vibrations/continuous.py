@@ -97,7 +97,7 @@ def continuous_modes(model):
         if not isfinite(omega):
             raise ValueError("Unrepresentable natural frequency")
         modes.append({
-            "index": index, "harmonic": index if harmonic is None else harmonic,
+            "index": len(modes), "harmonic": index if harmonic is None else harmonic,
             "family": "rigid-body" if rigid else "elastic", "rigid_body": rigid,
             "dimensionless_root": lam, "beta_per_m": lam / length,
             "omega_rad_s": omega, "frequency_hz": omega / (2*pi),
