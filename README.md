@@ -16,7 +16,21 @@ Open http://localhost:8000 in a modern browser. The Poisson benchmark runs geome
 
 ### Fluid mechanics
 
-The browser now exposes 13 introductory SI calculators for fluid properties and basic statics. The Python equivalents are in `veritas.fluids`. See the [equation ledger](docs/curriculum/fluid-properties.md) for assumptions and remaining scope.
+The browser includes fluid property, hydrostatic and kinematics calculators. The similarity tools calculate seven dimensionless groups, scale model speeds at equal Reynolds or Froude number, and construct Buckingham Pi groups from a dimension matrix. The Python interfaces and worked examples are in the [fluid mechanics coverage plan](docs/curriculum/fluid-mechanics.md) and the [dimensional analysis guide](docs/curriculum/fluid-similarity.md).
+
+Open **Flow calculations** on the laboratory home page for the 31 applied-flow models. The [model guide](docs/curriculum/applied-flow.md) gives conventions, operating limits, Python examples and verification results. Run `python examples/couette_refinement.py` after installing the package to check an unsteady viscous-flow solution on four grids.
+
+### Planar mechanics and strength of materials
+
+Open **Planar truss analysis** for member forces, reactions and joint residuals, or **Simply supported beam** for support reactions, shear, moment, slope and deflection. Both accept user-defined loads and geometry. The [mechanics guide](docs/curriculum/planar-mechanics.md) includes Python examples, stress conventions and verification cases.
+
+### Engineering thermodynamics and heat transfer
+
+Open **Thermal calculations** for ideal-gas polytropic processes, Brayton cycles and parallel-flow or counterflow heat exchangers. The [thermal model guide](docs/curriculum/thermal.md) includes the API, sign conventions and a worked exchanger rating and sizing example.
+
+### Introductory CFD and FEA
+
+Open **One-dimensional field solvers** to compare steady finite-volume scalar transport and axial bar finite elements against analytical solutions. The [field solver guide](docs/curriculum/intro-field-solvers.md) includes Python APIs for cell sources, nonuniform elastic properties, distributed loads and support settlements, plus convergence results.
 
 ## Quick start
 

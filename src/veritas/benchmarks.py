@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from math import exp, pi, sqrt, tanh, isfinite
 from typing import Callable, Mapping
+from .fluids.internal_flow import couette_flow, pipe_flow, plane_poiseuille
 from .units import to_si
 
 
@@ -43,20 +44,20 @@ BENCHMARKS = {
         "viscosity": positive("Pa s", "Dynamic viscosity"),
         "length": positive("m", "Pipe length"),
     }, "m^3/s", "Volumetric flow rate", "Steady, fully developed, incompressible Newtonian laminar flow; rigid circular pipe; no slip.",
-        "Q = pi * dp * r^4 / (8 * mu * L)", lambda pressure_drop, radius, viscosity, length: pi*pressure_drop*radius**4/(8*viscosity*length)),
+        "Q = pi * dp * r^4 / (8 * mu * L)", pipe_flow),
     "couette_flow": Benchmark("Plane Couette flow", {
         "wall_speed": signed("m/s", "Moving upper wall velocity"),
         "gap": positive("m", "Plate separation"),
         "y": nonnegative("m", "Distance from stationary wall"),
     }, "m/s", "Streamwise velocity", "Steady, fully developed Newtonian flow; lower wall stationary; zero pressure gradient; no slip.",
-        "u = U * y / h", lambda wall_speed, gap, y: wall_speed*y/gap),
+        "u = U * y / h", couette_flow),
     "plane_poiseuille": Benchmark("Plane Poiseuille flow", {
         "pressure_gradient": signed("Pa/m", "Negative streamwise pressure gradient (-dp/dx)"),
         "gap": positive("m", "Full plate separation"),
         "viscosity": positive("Pa s", "Dynamic viscosity"),
         "y": nonnegative("m", "Distance from lower plate"),
     }, "m/s", "Streamwise velocity", "Steady, fully developed Newtonian laminar flow; stationary parallel plates; no slip.",
-        "u = G * y * (h-y) / (2 * mu)", lambda pressure_gradient, gap, viscosity, y: pressure_gradient*y*(gap-y)/(2*viscosity)),
+        "u = G * y * (h-y) / (2 * mu)", plane_poiseuille),
     "axial_bar": Benchmark("Uniform axially loaded bar", {
         "force": signed("N", "Axial load; tension positive"),
         "length": positive("m", "Bar length"),
