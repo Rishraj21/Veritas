@@ -24,17 +24,20 @@ def _positive(value, name):
 
 
 def _beam_shape(lam, x, boundary):
-    ch, co, sh, si = cosh(lam), cos(lam), sinh(lam), sin(lam)
+    e, z = __import__("math").exp(-lam), lam*x
+    e2, co, si = e*e, cos(lam), sin(lam)
     if boundary == "cantilever":
-        s = (ch + co) / (sh + si)
-        return cosh(lam*x) - cos(lam*x) - s*(sinh(lam*x) - sin(lam*x))
-    if boundary == "fixed-fixed":
-        s = (ch - co) / (sh - si)
-        return cosh(lam*x) - cos(lam*x) - s*(sinh(lam*x) - sin(lam*x))
+        s = (1 + e2 + 2*co*e) / (1 - e2 + 2*si*e)
+    elif boundary == "fixed-fixed":
+        s = (1 + e2 - 2*co*e) / (1 - e2 - 2*si*e)
+    elif boundary == "free-free":
+        s = -(1 + e2 - 2*co*e) / (1 - e2 - 2*si*e)
+    else:
+        return sin(z)
+    ep, em = __import__("math").exp(z), __import__("math").exp(-z)
     if boundary == "free-free":
-        s = -(ch - co) / (sh - si)
-        return cosh(lam*x) + cos(lam*x) + s*(sinh(lam*x) + sin(lam*x))
-    return sin(lam*x)
+        return ((1+s)*ep + (1-s)*em)/2 + cos(z) + s*sin(z)
+    return ((1-s)*ep + (1+s)*em)/2 - cos(z) + s*sin(z)
 
 
 def continuous_modes(model):
